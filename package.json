@@ -1,1 +1,13 @@
-
+{
+  "name": "aiqai-shu-2",
+  "version": "1.0.0",
+  "description": "AIQAI SHU 2.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
