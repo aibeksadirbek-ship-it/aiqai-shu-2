@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIQAI SHU 2.0</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080b18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 18px;
+    text-align: center;
+    background: #111a35;
+    border-bottom: 2px solid #00eaff;
+}
+
+h1 {
+    margin: 0;
+    color: #00eaff;
+    font-size: 38px;
+    letter-spacing: 5px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+}
+
+.info {
+    background: #172344;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+#startBtn {
+    background: #ff168c;
+    color: white;
+    border: none;
+    padding: 16px 35px;
+    font-size: 22px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#players {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    padding: 20px;
+}
+
+.player {
+    background: #172344;
+    border: 1px solid #28436d;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+}
+
+.car {
+    font-size: 35px;
+}
+
+.name {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.bar {
+    height: 9px;
+    background: #35415c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #00eaff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏁 AIQAI SHU 2.0 🏁</h1>
+</header>
+
+<div class="top">
+    <div class="info">
+        👥 ҚАТЫСУШЫЛАР: <span id="count">0</span> / 150
+    </div>
+
+    <div class="info">
+        🎤 МИКРОФОН: ДАЙЫН
+    </div>
+
+    <button id="startBtn">🚦 СТАРТ</button>
+</div>
+
+<div id="players"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+</script>
+
+</body>
+</html>
