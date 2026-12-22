@@ -12,7 +12,31 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
 });
+app.get("/join", (req, res) => {
+    res.send(`
+        <h2>🏁 AIQAI SHU 2.0</h2>
+        <p>Ойынға қосылу</p>
+        <input id="playerName" placeholder="Атыңызды жазыңыз">
+        <button onclick="joinGame()">ҚОСЫЛУ</button>
 
+        <script src="/socket.io/socket.io.js"></script>
+        <script>
+            const socket = io();
+
+            function joinGame() {
+                const name = document.getElementById("playerName").value.trim();
+
+                if (!name) {
+                    alert("Атыңызды жазыңыз!");
+                    return;
+                }
+
+                socket.emit("joinGame", name);
+                alert("Қосылу сұранысы жіберілді!");
+            }
+        </script>
+    `);
+});
 const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
