@@ -307,14 +307,18 @@ socket.on("gameReset", () => {
             z-index:2;
         ">🏎️</div>
 
-        <div style="
-            position:absolute;
-            right:8px;
-            top:0;
-            height:100%;
-            border-right:4px dashed white;
-        "></div>
-    </div>
+<div style="
+    position:absolute;
+    right:0;
+    top:0;
+    height:100%;
+    width:12px;
+    background:repeating-conic-gradient(
+        white 0% 25%,
+        black 0% 50%
+    ) 0 0 / 12px 12px;
+    z-index:3;
+"></div>
 
     <div style="font-size:13px;">
         🏁 ЖОЛ: ${Math.round(player.progress || 0)}%
