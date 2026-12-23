@@ -103,19 +103,7 @@ let gameTimer = null;
 let winner = null;
 io.on("connection", (socket) => {
 socket.on("startGame", () => {
-    if (gameActive) return;
-
-    gameActive = true;
-    winner = null;
-    gameStartTime = Date.now();
-
-    players.forEach(player => {
-        player.progress = 0;
-    });
-
-    io.emit("playersUpdate", Array.from(players.values()));
-    io.emit("gameStarted");
-});
+    
 
 socket.on("stopGame", () => {
     gameActive = false;
