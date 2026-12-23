@@ -97,7 +97,6 @@ h1 {
     background: #00eaff;
 }
 </style>
-</style>
 </head>
 
 <body>
@@ -119,6 +118,16 @@ h1 {
 </div>
 
 <div id="players"></div>
+    <div id="qrPanel">
+    <h2>📱 ОЙЫНҒА ҚОСЫЛУ ҮШІН QR-КОДТЫ СКАНЕРЛЕҢІЗ</h2>
+
+    <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=350x350&data=https%3A%2F%2Faiqai-shu-2.onrender.com%2Fjoin"
+        alt="AIQAI SHU QR CODE"
+    >
+
+    <p>AIQAI SHU 2.0</p>
+</div>
 <div id="hostPanel">
     <h2>🎛️ ҰЙЫМДАСТЫРУШЫ ПАНЕЛІ</h2>
 
@@ -164,6 +173,20 @@ document.getElementById("replayGameBtn").onclick = () => {
 socket.on("gameReset", () => {
     document.getElementById("winner").textContent = "";
     document.getElementById("timer").textContent = "⏱️ 00:00";
+});
+    socket.on("gameStarted", () => {
+    document.getElementById("gameStatus").textContent =
+        "🟢 ОЙЫН ЖҮРІП ЖАТЫР";
+});
+
+socket.on("gameStopped", () => {
+    document.getElementById("gameStatus").textContent =
+        "🔴 ОЙЫН ТОҚТАТЫЛДЫ";
+});
+
+socket.on("gameReset", () => {
+    document.getElementById("gameStatus").textContent =
+        "🔴 ОЙЫН ӘЛІ БАСТАЛҒАН ЖОҚ";
 });
     async function startMicrophone() {
     try {
