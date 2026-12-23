@@ -352,8 +352,10 @@ socket.on("gameReset", () => {
     </div>
 `;
 
-        card.querySelector(".name").textContent = player.name;
-        container.appendChild(card);
+card.querySelector(".name").innerHTML =
+    `🏆 ${index + 1}-ОРЫН<br>👤 ${player.name}`;
+
+container.appendChild(card);
     });
 });
 </script>
