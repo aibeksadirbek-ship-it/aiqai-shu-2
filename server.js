@@ -378,6 +378,10 @@ socket.on("gameWinner", data => {
 socket.on("gameReset", () => {
     document.getElementById("raceWinner").textContent = "";
     document.getElementById("countdown").textContent = "ДАЙЫНБЫЗ БА?";
+    document.getElementById("countdown").style.color = "#00eaff";
+    document.getElementById("countdown").style.transform = "scale(1)";
+    document.getElementById("raceStatus").textContent =
+        "🔴 ЖАРЫС ӘЛІ БАСТАЛҒАН ЖОҚ";
 });
 
 </script>
