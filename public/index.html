@@ -135,7 +135,37 @@ h1 {
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const socket = io();
-async function startMicrophone() {
+document.getElementById("startGameBtn").onclick = () => {
+    socket.emit("startGame");
+};
+
+document.getElementById("stopGameBtn").onclick = () => {
+    socket.emit("stopGame");
+};
+
+document.getElementById("replayGameBtn").onclick = () => {
+    socket.emit("replayGame");
+};
+    socket.on("timerUpdate", seconds => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+
+    document.getElementById("timer").textContent =
+        "⏱️ " +
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0");
+});
+    socket.on("gameWinner", data => {
+    document.getElementById("winner").textContent =
+        "🏆 ЖЕҢІМПАЗ: " + data.name;
+});
+
+socket.on("gameReset", () => {
+    document.getElementById("winner").textContent = "";
+    document.getElementById("timer").textContent = "⏱️ 00:00";
+});
+    async function startMicrophone() {
     try {
         const stream = await navigator.mediaDevices.getUserMedia({
             audio: true
