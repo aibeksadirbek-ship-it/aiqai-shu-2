@@ -326,6 +326,26 @@ function showCountdown() {
         }
     }, 1000);
 }
+    socket.on("countdownUpdate", value => {
+    const screen = document.getElementById("countdownScreen");
+    const number = document.getElementById("countdownNumber");
+
+    screen.style.display = "flex";
+    number.textContent = value;
+
+    number.style.animation = "none";
+    void number.offsetWidth;
+    number.style.animation = "countdownPulse 0.8s ease-in-out";
+
+    if (value === "GO!") {
+        number.style.color = "#00ff75";
+
+        setTimeout(() => {
+            screen.style.display = "none";
+            number.style.color = "white";
+        }, 1200);
+    }
+});
     document.getElementById("startGameBtn").onclick = () => {
     window.open("/race", "_blank");
     socket.emit("startGame");
