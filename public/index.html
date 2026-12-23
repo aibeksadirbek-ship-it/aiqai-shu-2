@@ -285,7 +285,48 @@ h1 {
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const socket = io();
-document.getElementById("startGameBtn").onclick = () => {
+let countdownInterval = null;
+
+function showCountdown() {
+    const screen = document.getElementById("countdownScreen");
+    const number = document.getElementById("countdownNumber");
+
+    screen.style.display = "flex";
+
+    let count = 3;
+
+    number.textContent = count;
+
+    number.style.animation = "none";
+    void number.offsetWidth;
+    number.style.animation = "countdownPulse 0.8s ease-in-out";
+
+    countdownInterval = setInterval(() => {
+        count--;
+
+        if (count > 0) {
+            number.textContent = count;
+
+            number.style.animation = "none";
+            void number.offsetWidth;
+            number.style.animation = "countdownPulse 0.8s ease-in-out";
+        } else {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+
+            number.textContent = "GO!";
+
+            number.style.color = "#00ff75";
+            number.style.animation = "countdownPulse 0.8s ease-in-out";
+
+            setTimeout(() => {
+                screen.style.display = "none";
+                number.style.color = "white";
+            }, 1200);
+        }
+    }, 1000);
+}
+    document.getElementById("startGameBtn").onclick = () => {
     window.open("/race", "_blank");
     socket.emit("startGame");
 };
