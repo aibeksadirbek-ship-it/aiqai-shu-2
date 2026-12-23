@@ -193,6 +193,7 @@ h1 {
 <script>
 const socket = io();
 document.getElementById("startGameBtn").onclick = () => {
+    window.open("/race", "_blank");
     socket.emit("startGame");
 };
 
