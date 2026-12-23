@@ -57,9 +57,18 @@ h1 {
 
 #players {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 12px;
-    padding: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 25px;
+}
+
+.player {
+    background: linear-gradient(145deg, #172344, #0c1530);
+    border: 2px solid #00eaff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(0, 234, 255, 0.2);
 }
 
 .player {
@@ -123,6 +132,17 @@ h1 {
     color: #00eaff;
     font-size: 20px;
     font-weight: bold;
+}
+@media (max-width: 1000px) {
+    #players {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #players {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
