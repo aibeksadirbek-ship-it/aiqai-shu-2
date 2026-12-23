@@ -228,6 +228,42 @@ h1 {
         opacity: 1;
     }
 }
+/* GO FLASH EFFECT */
+
+#countdownScreen.flash {
+    animation: raceFlash 0.55s ease-out;
+}
+
+@keyframes raceFlash {
+    0% {
+        background: #ffffff;
+        filter: brightness(5);
+    }
+
+    35% {
+        background: #00eaff;
+        filter: brightness(3);
+    }
+
+    65% {
+        background: #ff168c;
+        filter: brightness(2);
+    }
+
+    100% {
+        background: #050713;
+        filter: brightness(1);
+    }
+}
+
+#countdownNumber.go-effect {
+    color: #00ff75 !important;
+    text-shadow:
+        0 0 20px #00ff75,
+        0 0 60px #00ff75,
+        0 0 120px #ffffff;
+    transform: scale(1.4);
+}
 </style>
 </head>
 
