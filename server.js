@@ -179,19 +179,199 @@ socket.on("disconnect", () => {
 });
 app.get("/race", (req, res) => {
     res.send(`
-        <!DOCTYPE html>
-        <html lang="kk">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>AIQAI SHU 2.0 - RACE</title>
-        </head>
-        <body>
-            <h1>🏁 AIQAI SHU 2.0 — ЖАРЫС АЛАҢЫ</h1>
-            <h2>ЖАРЫСҚА ДАЙЫНДАЛЫҢЫЗ!</h2>
-            <script src="/socket.io/socket.io.js"></script>
-        </body>
-        </html>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIQAI SHU 2.0 RACE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050916;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: #101a35;
+    border-bottom: 3px solid #00eaff;
+}
+
+h1 {
+    color: #00eaff;
+    font-size: 42px;
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+#countdown {
+    text-align: center;
+    font-size: 110px;
+    font-weight: bold;
+    color: #00eaff;
+    margin: 30px;
+    text-shadow: 0 0 30px #00eaff;
+}
+
+#raceStatus {
+    text-align: center;
+    font-size: 30px;
+    color: #00ff75;
+}
+
+#racePlayers {
+    padding: 25px;
+}
+
+.racer {
+    background: #111d39;
+    border: 2px solid #25436b;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.racerName {
+    font-size: 23px;
+    color: #00eaff;
+    margin-bottom: 12px;
+}
+
+.track {
+    position: relative;
+    height: 65px;
+    background: #263653;
+    border: 2px solid #536887;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.trackFill {
+    height: 100%;
+    background: linear-gradient(90deg,#0066ff,#00eaff);
+    opacity: 0.35;
+}
+
+.racerCar {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 40px;
+    transition: left 0.15s linear;
+}
+
+.finish {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 14px;
+    background: repeating-conic-gradient(
+        white 0% 25%,
+        black 0% 50%
+    ) 0 0 / 14px 14px;
+}
+
+#raceWinner {
+    text-align: center;
+    color: gold;
+    font-size: 45px;
+    margin: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏁 AIQAI SHU 2.0 🏁</h1>
+    <p>ҮЛКЕН ЖАРЫС АЛАҢЫ</p>
+</header>
+
+<div id="countdown">ДАЙЫНБЫЗ БА?</div>
+
+<div id="raceStatus">🔴 ЖАРЫС ӘЛІ БАСТАЛҒАН ЖОҚ</div>
+
+<div id="racePlayers"></div>
+
+<div id="raceWinner"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+const socket = io();
+
+socket.on("playersUpdate", players => {
+    const container = document.getElementById("racePlayers");
+
+    const sorted = [...players].sort(
+        (a, b) => b.progress - a.progress
+    );
+
+    container.innerHTML = "";
+
+    sorted.forEach((player, index) => {
+        const card = document.createElement("div");
+        card.className = "racer";
+
+        card.innerHTML = \`
+            <div class="racerName"></div>
+
+            <div class="track">
+                <div class="trackFill" style="width:\${player.progress}%"></div>
+
+                <div class="racerCar" style="left:calc(\${Math.min(player.progress, 95)}% + 12px)">
+                    🏎️
+                </div>
+
+                <div class="finish"></div>
+            </div>
+
+            <p>🏆 \${index + 1}-ОРЫН</p>
+            <p>🎤 МИКРОФОН: \${player.voiceLevel || 0}%</p>
+        \`;
+
+        card.querySelector(".racerName").textContent =
+            "👤 " + player.name;
+
+        container.appendChild(card);
+    });
+});
+
+socket.on("gameStarted", () => {
+    document.getElementById("raceStatus").textContent =
+        "🟢 ЖАРЫС ЖҮРІП ЖАТЫР!";
+});
+
+socket.on("gameStopped", () => {
+    document.getElementById("raceStatus").textContent =
+        "🏁 ЖАРЫС АЯҚТАЛДЫ!";
+});
+
+socket.on("gameWinner", data => {
+    document.getElementById("raceWinner").textContent =
+        "🏆 ЖЕҢІМПАЗ: " + data.name;
+});
+
+socket.on("gameReset", () => {
+    document.getElementById("raceWinner").textContent = "";
+    document.getElementById("countdown").textContent = "ДАЙЫНБЫЗ БА?";
+});
+
+</script>
+
+</body>
+</html>
     `);
 });
 const players = new Map();
