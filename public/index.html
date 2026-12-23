@@ -263,9 +263,16 @@ socket.on("gameReset", () => {
         <div class="progress" style="width:${player.progress}%"></div>
     </div>
 
-    <div style="margin-top:12px; font-size:13px;">
-        🎤 МИКРОФОН: ${player.voiceLevel || 0}%
-    </div>
+   <div style="margin-top:12px; font-size:13px;">
+    🎤 МИКРОФОН:
+    <span style="
+        color:${(player.voiceLevel || 0) > 20 ? '#00ff75' : '#ff3030'};
+        font-weight:bold;
+    ">
+        ${(player.voiceLevel || 0) > 20 ? '🟢 LIVE' : '🔴 OFF'}
+    </span>
+    — ${player.voiceLevel || 0}%
+</div>
 
     <div style="
         height:10px;
