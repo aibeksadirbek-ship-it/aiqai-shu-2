@@ -254,13 +254,34 @@ socket.on("gameReset", () => {
         const card = document.createElement("div");
         card.className = "player";
 
-        card.innerHTML = `
-            <div class="car">🏎️</div>
-            <div class="name"></div>
-            <div class="bar">
-                <div class="progress" style="width:${player.progress}%"></div>
-            </div>
-        `;
+   card.innerHTML = `
+    <div class="car">🏎️</div>
+
+    <div class="name"></div>
+
+    <div class="bar">
+        <div class="progress" style="width:${player.progress}%"></div>
+    </div>
+
+    <div style="margin-top:12px; font-size:13px;">
+        🎤 МИКРОФОН: ${player.voiceLevel || 0}%
+    </div>
+
+    <div style="
+        height:10px;
+        background:#35415c;
+        border-radius:10px;
+        overflow:hidden;
+        margin-top:6px;
+    ">
+        <div style="
+            width:${player.voiceLevel || 0}%;
+            height:100%;
+            background:#00ff75;
+            transition:width 0.15s;
+        "></div>
+    </div>
+`;
 
         card.querySelector(".name").textContent = player.name;
         container.appendChild(card);
