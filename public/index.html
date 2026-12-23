@@ -113,7 +113,19 @@ h1 {
 </div>
 
 <div id="players"></div>
+<div id="hostPanel">
+    <h2>🎛️ ҰЙЫМДАСТЫРУШЫ ПАНЕЛІ</h2>
 
+    <button id="startGameBtn">🚦 ЖАРЫСТЫ БАСТАУ</button>
+
+    <button id="stopGameBtn">🛑 ЖАРЫСТЫ ТОҚТАТУ</button>
+
+    <button id="replayGameBtn">🔄 ҚАЙТА БАСТАУ</button>
+
+    <h2 id="timer">⏱️ 00:00</h2>
+
+    <h2 id="winner"></h2>
+</div>
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const socket = io();
