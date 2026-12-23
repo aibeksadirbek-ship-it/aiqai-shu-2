@@ -396,31 +396,49 @@ function stopTimer() {
 io.on("connection", (socket) => {
 
     // ЖАРЫСТЫ БАСТАУ
-    socket.on("startGame", () => {
-        if (gameActive || winner || players.size === 0) return;
+   socket.on("startGame", () => {
+    if (gameActive || winner || players.size === 0 || countdownTimer) return;
 
-        gameActive = true;
-        gameStartTime = Date.now();
-
-        players.forEach(player => {
-            player.progress = 0;
-        });
-
-        sendPlayers();
-        io.emit("gameStarted");
-
-        stopTimer();
-
-        gameTimer = setInterval(() => {
-            if (!gameActive) return;
-
-            const elapsed = Math.floor(
-                (Date.now() - gameStartTime) / 1000
-            );
-
-            io.emit("timerUpdate", elapsed);
-        }, 1000);
+    players.forEach(player => {
+        player.progress = 0;
     });
+
+    sendPlayers();
+
+    let count = 3;
+
+    io.emit("countdownUpdate", count);
+
+    countdownTimer = setInterval(() => {
+        count--;
+
+        if (count > 0) {
+            io.emit("countdownUpdate", count);
+        } else {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+
+            io.emit("countdownUpdate", "GO!");
+
+            gameActive = true;
+            gameStartTime = Date.now();
+
+            io.emit("gameStarted");
+
+            stopTimer();
+
+            gameTimer = setInterval(() => {
+                if (!gameActive) return;
+
+                const elapsed = Math.floor(
+                    (Date.now() - gameStartTime) / 1000
+                );
+
+                io.emit("timerUpdate", elapsed);
+            }, 1000);
+        }
+    }, 1000);
+});
 
     // ЖАРЫСТЫ ТОҚТАТУ
     socket.on("stopGame", () => {
