@@ -27,11 +27,55 @@ app.get("/join", (req, res) => {
 
             <input id="playerName" placeholder="Есіміңізді жазыңыз">
             <button onclick="joinGame()">ҚОСЫЛУ</button>
+<button id="micBtn" onclick="startMicrophone()" disabled>
+    🎤 МИКРОФОНДЫ ҚОСУ
+</button>
 
+<p id="micStatus">Алдымен ойынға қосылыңыз</p>
             <script src="/socket.io/socket.io.js"></script>
             <script>
                 const socket = io();
+                socket.on("joinError", message => {
+    alert(message);
+});
 
+socket.on("connect", () => {
+    console.log("Серверге қосылды!");
+});
+let audioContext;
+let microphoneStream;
+let micInterval;
+
+function startMicrophone() {
+    navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(stream => {
+        microphoneStream = stream;
+
+        audioContext = new AudioContext();
+
+        const source = audioContext.createMediaStreamSource(stream);
+        const analyser = audioContext.createAnalyser();
+
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        micInterval = setInterval(() => {
+            analyser.getByteFrequencyData(data);
+
+            const average = data.reduce((a, b) => a + b, 0) / data.length;
+
+            socket.emit("voiceLevel", average / 255);
+        }, 100);
+
+        document.getElementById("micStatus").textContent =
+            "🟢 МИКРОФОН ҚОСЫЛДЫ";
+    })
+    .catch(() => {
+        alert("Микрофонға рұқсат беріңіз!");
+    });
+}
                 function joinGame() {
                     const name = document.getElementById("playerName").value.trim();
 
@@ -41,6 +85,10 @@ app.get("/join", (req, res) => {
                     }
 
                     socket.emit("joinGame", name);
+                   document.getElementById("micBtn").disabled = false;
+
+document.getElementById("micStatus").textContent =
+    "Енді микрофонды қосыңыз!";
                     alert("Қосылу сұранысы жіберілді!");
                 }
             </script>
