@@ -253,44 +253,45 @@ io.on("connection", (socket) => {
     });
 
     // МИКРОФОН ДЫБЫСЫ
-    socket.on("voiceLevel", (level) => {
-        if (!gameActive || winner) return;
+  socket.on("voiceLevel", (level) => {
+    const player = players.get(socket.id);
 
-        const player = players.get(socket.id);
+    if (!player) return;
 
-        if (!player) return;
+    const strength = Math.max(
+        0,
+        Math.min(1, Number(level) || 0)
+    );
 
-        const strength = Math.max(
-            0,
-            Math.min(1, Number(level) || 0)
+    // МИКРОФОН ШКАЛАСЫ
+    player.voiceLevel = Math.round(strength * 100);
+
+    // КӨЛІКТІ ҚОЗҒАУ
+    if (gameActive && !winner && strength > 0.12) {
+        player.progress = Math.min(
+            100,
+            player.progress + strength * 2
         );
+    }
 
-        if (strength > 0.12) {
-            player.progress = Math.min(
-                100,
-                player.progress + strength * 2
-            );
-        }
+    // ЖЕҢІМПАЗДЫ АНЫҚТАУ
+    if (gameActive && player.progress >= 100 && !winner) {
+        player.progress = 100;
+        winner = player;
+        gameActive = false;
 
-        // ЖЕҢІМПАЗДЫ АНЫҚТАУ
-        if (player.progress >= 100 && !winner) {
-            player.progress = 100;
-            winner = player;
-            gameActive = false;
+        stopTimer();
 
-            stopTimer();
+        io.emit("gameWinner", {
+            name: winner.name,
+            id: winner.id
+        });
 
-            io.emit("gameWinner", {
-                name: winner.name,
-                id: winner.id
-            });
+        io.emit("gameStopped");
+    }
 
-            io.emit("gameStopped");
-        }
-
-        sendPlayers();
-    });
-
+    sendPlayers();
+});
     // ОЙЫНШЫНЫ ҚОСУ
     socket.on("joinGame", (name) => {
         const cleanName = String(name || "").trim().slice(0, 20);
