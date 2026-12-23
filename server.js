@@ -465,13 +465,19 @@ if (gameActive || winner || countdownTimer) {
 });
 
     // ЖАРЫСТЫ ТОҚТАТУ
-    socket.on("stopGame", () => {
-        gameActive = false;
-        stopTimer();
+   socket.on("stopGame", () => {
+    gameActive = false;
 
-        io.emit("gameStopped");
-    });
+    if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        io.emit("countdownCancelled");
+    }
 
+    stopTimer();
+
+    io.emit("gameStopped");
+});
     // ҚАЙТА БАСТАУ
     socket.on("replayGame", () => {
         gameActive = false;
