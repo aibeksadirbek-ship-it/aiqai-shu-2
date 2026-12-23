@@ -117,6 +117,56 @@ h1 {
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const socket = io();
+async function startMicrophone() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        const audioContext = new AudioContext();
+        const source = audioContext.createMediaStreamSource(stream);
+        const analyser = audioContext.createAnalyser();
+
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        setInterval(() => {
+            analyser.getByteFrequencyData(data);
+
+            const average = data.reduce((a, b) => a + b, 0) / data.length;
+
+            socket.emit("voiceLevel", average / 255);
+        }, 100);
+
+    } catch (error) {
+        alert("Микрофонға рұқсат беріңіз!");
+    }
+}
+    socket.on("playersUpdate", players => {
+    const container = document.getElementById("players");
+
+    document.getElementById("count").textContent = players.length;
+
+    container.innerHTML = "";
+
+    players.forEach(player => {
+        const card = document.createElement("div");
+        card.className = "player";
+
+        card.innerHTML = `
+            <div class="car">🏎️</div>
+            <div class="name"></div>
+            <div class="bar">
+                <div class="progress" style="width:${player.progress}%"></div>
+            </div>
+        `;
+
+        card.querySelector(".name").textContent = player.name;
+        container.appendChild(card);
+    });
+});
 </script>
 
 </body>
