@@ -362,7 +362,7 @@ function showCountdown() {
         }
     }, 1000);
 }
-    socket.on("countdownUpdate", value => {
+socket.on("countdownUpdate", value => {
     const screen = document.getElementById("countdownScreen");
     const number = document.getElementById("countdownNumber");
 
@@ -373,22 +373,22 @@ function showCountdown() {
     void number.offsetWidth;
     number.style.animation = "countdownPulse 0.8s ease-in-out";
 
-  if (value === "GO!") {
-    screen.classList.add("flash");
-    number.classList.add("go-effect");
+    if (value === "GO!") {
+        screen.classList.add("flash");
+        number.classList.add("go-effect");
 
-    setTimeout(() => {
-        screen.style.display = "none";
-
-        screen.classList.remove("flash");
-        number.classList.remove("go-effect");
-
-        number.style.color = "white";
-    }, 1200);
-}
+        setTimeout(() => {
+            screen.style.display = "none";
+            screen.classList.remove("flash");
+            number.classList.remove("go-effect");
+            number.style.color = "white";
+        }, 1200);
     }
 });
-document.getElementById("startGameBtn").onclick = () => {
+
+socket.on("startError", message => {
+    alert(message);
+});
     socket.emit("startGame");
 };
 
