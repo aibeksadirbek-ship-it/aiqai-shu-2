@@ -380,7 +380,7 @@ let gameActive = false;
 let gameStartTime = null;
 let gameTimer = null;
 let winner = null;
-
+let countdownTimer = null;
 function sendPlayers() {
     io.emit("playersUpdate", Array.from(players.values()));
 }
