@@ -346,8 +346,7 @@ function showCountdown() {
         }, 1200);
     }
 });
-    document.getElementById("startGameBtn").onclick = () => {
-    window.open("/race", "_blank");
+document.getElementById("startGameBtn").onclick = () => {
     socket.emit("startGame");
 };
 
