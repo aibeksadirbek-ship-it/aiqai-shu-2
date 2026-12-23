@@ -254,25 +254,60 @@ socket.on("gameReset", () => {
         const card = document.createElement("div");
         card.className = "player";
 
-   card.innerHTML = `
-    <div class="car">🏎️</div>
-
+  card.innerHTML = `
     <div class="name"></div>
 
-    <div class="bar">
-        <div class="progress" style="width:${player.progress}%"></div>
+    <div style="
+        position:relative;
+        height:65px;
+        background:#263653;
+        border:2px solid #536887;
+        border-radius:12px;
+        margin:12px 0;
+        overflow:hidden;
+    ">
+        <div style="
+            position:absolute;
+            left:0;
+            top:0;
+            height:100%;
+            width:${player.progress || 0}%;
+            background:linear-gradient(90deg,#0066ff,#00eaff);
+            opacity:0.35;
+        "></div>
+
+        <div style="
+            position:absolute;
+            left:${Math.min(player.progress || 0, 95)}%;
+            top:50%;
+            transform:translate(-50%,-50%);
+            font-size:35px;
+            z-index:2;
+        ">🏎️</div>
+
+        <div style="
+            position:absolute;
+            right:8px;
+            top:0;
+            height:100%;
+            border-right:4px dashed white;
+        "></div>
     </div>
 
-   <div style="margin-top:12px; font-size:13px;">
-    🎤 МИКРОФОН:
-    <span style="
-        color:${(player.voiceLevel || 0) > 20 ? '#00ff75' : '#ff3030'};
-        font-weight:bold;
-    ">
-        ${(player.voiceLevel || 0) > 20 ? '🟢 LIVE' : '🔴 OFF'}
-    </span>
-    — ${player.voiceLevel || 0}%
-</div>
+    <div style="font-size:13px;">
+        🏁 ЖОЛ: ${Math.round(player.progress || 0)}%
+    </div>
+
+    <div style="margin-top:12px;font-size:13px;">
+        🎤 МИКРОФОН:
+        <span style="
+            color:${(player.voiceLevel || 0) > 20 ? '#00ff75' : '#ff3030'};
+            font-weight:bold;
+        ">
+            ${(player.voiceLevel || 0) > 20 ? '🟢 LIVE' : '🔴 OFF'}
+        </span>
+        — ${player.voiceLevel || 0}%
+    </div>
 
     <div style="
         height:10px;
@@ -284,14 +319,13 @@ socket.on("gameReset", () => {
         <div style="
             width:${player.voiceLevel || 0}%;
             height:100%;
-      background:${
-    (player.voiceLevel || 0) <= 20
-        ? "#ff3030"
-        : (player.voiceLevel || 0) <= 60
-            ? "#ffd700"
-            : "#00ff75"
-};
-            transition:width 0.15s;
+            background:${
+                (player.voiceLevel || 0) <= 20
+                    ? "#ff3030"
+                    : (player.voiceLevel || 0) <= 60
+                        ? "#ffd700"
+                        : "#00ff75"
+            };
         "></div>
     </div>
 `;
