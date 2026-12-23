@@ -177,7 +177,23 @@ socket.on("disconnect", () => {
 </html>
     `);
 });
-
+app.get("/race", (req, res) => {
+    res.send(`
+        <!DOCTYPE html>
+        <html lang="kk">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>AIQAI SHU 2.0 - RACE</title>
+        </head>
+        <body>
+            <h1>🏁 AIQAI SHU 2.0 — ЖАРЫС АЛАҢЫ</h1>
+            <h2>ЖАРЫСҚА ДАЙЫНДАЛЫҢЫЗ!</h2>
+            <script src="/socket.io/socket.io.js"></script>
+        </body>
+        </html>
+    `);
+});
 const players = new Map();
 
 let gameActive = false;
