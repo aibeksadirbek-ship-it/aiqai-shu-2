@@ -413,7 +413,15 @@ io.on("connection", (socket) => {
 
     // ЖАРЫСТЫ БАСТАУ
    socket.on("startGame", () => {
-    if (gameActive || winner || players.size === 0 || countdownTimer) return;
+if (players.size === 0) {
+    socket.emit("startError", "Алдымен кемінде бір қатысушы қосылуы керек!");
+    return;
+}
+
+if (gameActive || winner || countdownTimer) {
+    socket.emit("startError", "Ойын басталған немесе кері санау жүріп жатыр!");
+    return;
+}
 
     players.forEach(player => {
         player.progress = 0;
