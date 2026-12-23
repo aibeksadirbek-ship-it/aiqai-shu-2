@@ -144,6 +144,90 @@ h1 {
         grid-template-columns: 1fr;
     }
 }
+/* COUNTDOWN FULL SCREEN */
+
+#countdownScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background:
+        radial-gradient(circle at center, #18264b 0%, #050713 65%, #000 100%);
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+.countdown-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+}
+
+.countdown-label {
+    color: #00eaff;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 12px;
+    text-shadow: 0 0 20px #00eaff;
+}
+
+#countdownNumber {
+    font-size: clamp(180px, 35vw, 420px);
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+    text-shadow:
+        0 0 15px #00eaff,
+        0 0 40px #00eaff,
+        0 0 100px #ff168c;
+    animation: countdownPulse 0.8s ease-in-out;
+}
+
+.countdown-subtitle {
+    color: #ff168c;
+    font-size: 22px;
+    letter-spacing: 8px;
+    font-weight: bold;
+}
+
+.laser {
+    position: absolute;
+    width: 150%;
+    height: 5px;
+    filter: blur(3px);
+}
+
+.laser1 {
+    background: #00eaff;
+    box-shadow: 0 0 30px #00eaff;
+    transform: rotate(-25deg);
+    top: 25%;
+    left: -20%;
+}
+
+.laser2 {
+    background: #ff168c;
+    box-shadow: 0 0 30px #ff168c;
+    transform: rotate(25deg);
+    bottom: 25%;
+    right: -20%;
+}
+
+@keyframes countdownPulse {
+    0% {
+        transform: scale(2);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
 </style>
 </head>
 
@@ -152,7 +236,16 @@ h1 {
 <header>
     <h1>🏁 AIQAI SHU 2.0 🏁</h1>
 </header>
-
+<!-- FULL SCREEN COUNTDOWN -->
+<div id="countdownScreen">
+    <div class="laser laser1"></div>
+    <div class="laser laser2"></div>
+    <div class="countdown-content">
+        <div class="countdown-label">AIQAI SHU 2.0</div>
+        <div id="countdownNumber">3</div>
+        <div class="countdown-subtitle">GET READY FOR THE RACE</div>
+    </div>
+</div>
 <div class="top">
     <div class="info">
         👥 ҚАТЫСУШЫЛАР: <span id="count">0</span> / 150
