@@ -277,7 +277,13 @@ socket.on("gameReset", () => {
         <div style="
             width:${player.voiceLevel || 0}%;
             height:100%;
-            background:#00ff75;
+      background:${
+    (player.voiceLevel || 0) <= 20
+        ? "#ff3030"
+        : (player.voiceLevel || 0) <= 60
+            ? "#ffd700"
+            : "#00ff75"
+};
             transition:width 0.15s;
         "></div>
     </div>
