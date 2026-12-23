@@ -103,21 +103,41 @@ let gameTimer = null;
 let winner = null;
 io.on("connection", (socket) => {
 socket.on("startGame", () => {
-    socket.on("stopGame", () => {
-     gameActive = false;
+    if (gameActive) return;
+
+    gameActive = true;
+    winner = null;
+    gameStartTime = Date.now();
+
+    players.forEach(player => {
+        player.progress = 0;
+    });
+
+    io.emit("playersUpdate", Array.from(players.values()));
+    io.emit("gameStarted");
+});
+
+socket.on("stopGame", () => {
+    gameActive = false;
     clearInterval(gameTimer);
     gameTimer = null;
 
     io.emit("gameStopped");
 });
-    socket.on("stopGame", () => {
-    // код
-}); // stopGame аяқталды
-
-// ОСЫ ЖЕРГЕ replayGame кодын қоясың
 
 socket.on("replayGame", () => {
-    // код
+    gameActive = false;
+    clearInterval(gameTimer);
+    gameTimer = null;
+    winner = null;
+    gameStartTime = null;
+
+    players.forEach(player => {
+        player.progress = 0;
+    });
+
+    io.emit("playersUpdate", Array.from(players.values()));
+    io.emit("gameReset");
 });
     if (gameActive) return;
 
