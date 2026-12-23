@@ -270,12 +270,14 @@ socket.on("gameReset", () => {
 
     container.innerHTML = "";
 
-    players.forEach(player => {
+  players.sort((a, b) => b.progress - a.progress).forEach((player, index) => {
         const card = document.createElement("div");
         card.className = "player";
 
   card.innerHTML = `
-    <div class="name"></div>
+<div class="name">
+    🏆 ${index + 1}-ОРЫН
+</div>
 
     <div style="
         position:relative;
