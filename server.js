@@ -37,6 +37,42 @@ app.get("/join", (req, res) => {
         </script>
     `);
 });
+app.get("/join", (req, res) => {
+    res.send(`
+        <!DOCTYPE html>
+        <html lang="kk">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>AIQAI SHU 2.0</title>
+        </head>
+        <body>
+            <h2>🏁 AIQAI SHU 2.0</h2>
+            <h3>Жарысқа қосылу</h3>
+
+            <input id="playerName" placeholder="Есіміңізді жазыңыз">
+            <button onclick="joinGame()">ҚОСЫЛУ</button>
+
+            <script src="/socket.io/socket.io.js"></script>
+            <script>
+                const socket = io();
+
+                function joinGame() {
+                    const name = document.getElementById("playerName").value.trim();
+
+                    if (!name) {
+                        alert("Есіміңізді жазыңыз!");
+                        return;
+                    }
+
+                    socket.emit("joinGame", name);
+                    alert("Қосылу сұранысы жіберілді!");
+                }
+            </script>
+        </body>
+        </html>
+    `);
+});
 const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
