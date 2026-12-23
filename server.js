@@ -97,12 +97,47 @@ document.getElementById("micStatus").textContent =
     `);
 });
 const players = new Map();
-
+let gameActive = false;
+let gameStartTime = null;
+let gameTimer = null;
+let winner = null;
 io.on("connection", (socket) => {
-socket.on("voiceLevel", (level) => {
-    const player = players.get(socket.id);
+socket.on("startGame", () => {
+    socket.on("stopGame", () => {
+     gameActive = false;
+    clearInterval(gameTimer);
+    gameTimer = null;
 
-    if (!player) return;
+    io.emit("gameStopped");
+});
+    socket.on("stopGame", () => {
+    // код
+}); // stopGame аяқталды
+
+// ОСЫ ЖЕРГЕ replayGame кодын қоясың
+
+socket.on("replayGame", () => {
+    // код
+});
+    if (gameActive) return;
+
+    gameActive = true;
+    winner = null;
+    gameStartTime = Date.now();
+
+    players.forEach(player => {
+        player.progress = 0;
+    });
+
+    io.emit("playersUpdate", Array.from(players.values()));
+    io.emit("gameStarted");
+});
+    socket.on("voiceLevel", (level) => {
+   if (!gameActive) return;
+
+const player = players.get(socket.id);
+
+if (!player) return;
 
     const strength = Math.max(0, Math.min(1, Number(level) || 0));
 
