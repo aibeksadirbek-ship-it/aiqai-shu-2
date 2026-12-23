@@ -73,6 +73,33 @@ app.get("/join", (req, res) => {
         </html>
     `);
 });
+const players = new Map();
+
+io.on("connection", (socket) => {
+
+    socket.on("joinGame", (name) => {
+        if (players.size >= 150) {
+            socket.emit("joinError", "Ойыншылар саны толды!");
+            return;
+        }
+
+        const player = {
+            id: socket.id,
+            name: String(name).trim().slice(0, 20),
+            progress: 0
+        };
+
+        players.set(socket.id, player);
+
+        io.emit("playersUpdate", Array.from(players.values()));
+    });
+
+    socket.on("disconnect", () => {
+        players.delete(socket.id);
+        io.emit("playersUpdate", Array.from(players.values()));
+    });
+
+});
 const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
