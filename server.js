@@ -76,7 +76,19 @@ app.get("/join", (req, res) => {
 const players = new Map();
 
 io.on("connection", (socket) => {
+socket.on("voiceLevel", (level) => {
+    const player = players.get(socket.id);
 
+    if (!player) return;
+
+    const strength = Math.max(0, Math.min(1, Number(level) || 0));
+
+    if (strength > 0.12) {
+        player.progress = Math.min(100, player.progress + strength * 2);
+    }
+
+    io.emit("playersUpdate", Array.from(players.values()));
+});
     socket.on("joinGame", (name) => {
         if (players.size >= 150) {
             socket.emit("joinError", "Ойыншылар саны толды!");
