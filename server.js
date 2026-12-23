@@ -347,7 +347,19 @@ socket.on("playersUpdate", players => {
         container.appendChild(card);
     });
 });
+socket.on("countdownUpdate", value => {
+    const countdown = document.getElementById("countdown");
 
+    countdown.textContent = value;
+
+    if (value === "GO!") {
+        countdown.style.color = "#00ff75";
+        countdown.style.transform = "scale(1.3)";
+    } else {
+        countdown.style.color = "#00eaff";
+        countdown.style.transform = "scale(1)";
+    }
+});
 socket.on("gameStarted", () => {
     document.getElementById("raceStatus").textContent =
         "🟢 ЖАРЫС ЖҮРІП ЖАТЫР!";
