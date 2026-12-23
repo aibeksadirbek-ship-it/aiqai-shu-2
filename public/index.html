@@ -418,20 +418,7 @@ socket.on("gameReset", () => {
     document.getElementById("winner").textContent = "";
     document.getElementById("timer").textContent = "⏱️ 00:00";
 });
-    socket.on("gameStarted", () => {
-    document.getElementById("gameStatus").textContent =
-        "🟢 ОЙЫН ЖҮРІП ЖАТЫР";
-});
-
-socket.on("gameStopped", () => {
-    document.getElementById("gameStatus").textContent =
-        "🔴 ОЙЫН ТОҚТАТЫЛДЫ";
-});
-
-socket.on("gameReset", () => {
-    document.getElementById("gameStatus").textContent =
-        "🔴 ОЙЫН ӘЛІ БАСТАЛҒАН ЖОҚ";
-});
+    
     async function startMicrophone() {
     try {
         const stream = await navigator.mediaDevices.getUserMedia({
