@@ -385,7 +385,15 @@ socket.on("countdownUpdate", value => {
         }, 1200);
     }
 });
+socket.on("countdownCancelled", () => {
+    const screen = document.getElementById("countdownScreen");
+    const number = document.getElementById("countdownNumber");
 
+    screen.style.display = "none";
+    screen.classList.remove("flash");
+    number.classList.remove("go-effect");
+    number.style.color = "white";
+});
 socket.on("startError", message => {
     alert(message);
 });
