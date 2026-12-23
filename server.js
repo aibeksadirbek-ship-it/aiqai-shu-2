@@ -1,3 +1,4 @@
+
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
@@ -12,48 +13,114 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
 });
+
 app.get("/join", (req, res) => {
     res.send(`
-        <!DOCTYPE html>
-        <html lang="kk">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>AIQAI SHU 2.0</title>
-        </head>
-        <body>
-            <h2>🏁 AIQAI SHU 2.0</h2>
-            <h3>Жарысқа қосылу</h3>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIQAI SHU 2.0</title>
+<style>
+body {
+    margin: 0;
+    padding: 25px;
+    background: #080b18;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+h2 { color: #00eaff; }
+input, button {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 15px auto;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+}
+button {
+    background: #00aaff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:disabled {
+    opacity: 0.4;
+}
+#micStatus {
+    margin-top: 25px;
+    color: #00eaff;
+}
+</style>
+</head>
+<body>
 
-            <input id="playerName" placeholder="Есіміңізді жазыңыз">
-            <button onclick="joinGame()">ҚОСЫЛУ</button>
+<h2>🏁 AIQAI SHU 2.0</h2>
+<h3>ЖАРЫСҚА ҚОСЫЛУ</h3>
+
+<input id="playerName" maxlength="20"
+placeholder="Есіміңізді жазыңыз">
+
+<button id="joinBtn" onclick="joinGame()">ҚОСЫЛУ</button>
+
 <button id="micBtn" onclick="startMicrophone()" disabled>
-    🎤 МИКРОФОНДЫ ҚОСУ
+🎤 МИКРОФОНДЫ ҚОСУ
 </button>
 
 <p id="micStatus">Алдымен ойынға қосылыңыз</p>
-            <script src="/socket.io/socket.io.js"></script>
-            <script>
-                const socket = io();
-                socket.on("joinError", message => {
-    alert(message);
-});
 
-socket.on("connect", () => {
-    console.log("Серверге қосылды!");
-});
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+
+let joined = false;
 let audioContext;
 let microphoneStream;
 let micInterval;
 
-function startMicrophone() {
-    navigator.mediaDevices.getUserMedia({ audio: true })
-    .then(stream => {
-        microphoneStream = stream;
+function joinGame() {
+    const name = document.getElementById("playerName").value.trim();
+
+    if (!name) {
+        alert("Есіміңізді жазыңыз!");
+        return;
+    }
+
+    if (joined) return;
+
+    socket.emit("joinGame", name);
+}
+
+socket.on("joined", () => {
+    joined = true;
+
+    document.getElementById("joinBtn").disabled = true;
+    document.getElementById("micBtn").disabled = false;
+
+    document.getElementById("micStatus").textContent =
+        "🟢 ОЙЫНҒА ҚОСЫЛДЫҢЫЗ! МИКРОФОНДЫ ҚОСЫҢЫЗ.";
+});
+
+socket.on("joinError", message => {
+    alert(message);
+});
+
+async function startMicrophone() {
+    if (!joined || micInterval) return;
+
+    try {
+        microphoneStream =
+            await navigator.mediaDevices.getUserMedia({ audio: true });
 
         audioContext = new AudioContext();
 
-        const source = audioContext.createMediaStreamSource(stream);
+        const source =
+            audioContext.createMediaStreamSource(microphoneStream);
+
         const analyser = audioContext.createAnalyser();
 
         analyser.fftSize = 256;
@@ -64,122 +131,209 @@ function startMicrophone() {
         micInterval = setInterval(() => {
             analyser.getByteFrequencyData(data);
 
-            const average = data.reduce((a, b) => a + b, 0) / data.length;
+            const average =
+                data.reduce((a, b) => a + b, 0) / data.length;
 
             socket.emit("voiceLevel", average / 255);
         }, 100);
 
         document.getElementById("micStatus").textContent =
-            "🟢 МИКРОФОН ҚОСЫЛДЫ";
-    })
-    .catch(() => {
+            "🟢 МИКРОФОН ЖҰМЫС ІСТЕП ТҰР";
+
+        document.getElementById("micBtn").disabled = true;
+
+    } catch (error) {
         alert("Микрофонға рұқсат беріңіз!");
-    });
+    }
 }
-                function joinGame() {
-                    const name = document.getElementById("playerName").value.trim();
 
-                    if (!name) {
-                        alert("Есіміңізді жазыңыз!");
-                        return;
-                    }
+socket.on("disconnect", () => {
+    joined = false;
 
-                    socket.emit("joinGame", name);
-                   document.getElementById("micBtn").disabled = false;
+    document.getElementById("joinBtn").disabled = false;
+    document.getElementById("micBtn").disabled = true;
 
-document.getElementById("micStatus").textContent =
-    "Енді микрофонды қосыңыз!";
-                    alert("Қосылу сұранысы жіберілді!");
-                }
-            </script>
-        </body>
-        </html>
+    if (micInterval) {
+        clearInterval(micInterval);
+        micInterval = null;
+    }
+
+    if (microphoneStream) {
+        microphoneStream.getTracks().forEach(track => track.stop());
+        microphoneStream = null;
+    }
+
+    if (audioContext) {
+        audioContext.close();
+        audioContext = null;
+    }
+
+    document.getElementById("micStatus").textContent =
+        "🔴 СЕРВЕРМЕН БАЙЛАНЫС ҮЗІЛДІ";
+});
+</script>
+
+</body>
+</html>
     `);
 });
+
 const players = new Map();
+
 let gameActive = false;
 let gameStartTime = null;
 let gameTimer = null;
 let winner = null;
-io.on("connection", (socket) => {
-socket.on("startGame", () => {
-    
 
-socket.on("stopGame", () => {
-    gameActive = false;
-    clearInterval(gameTimer);
-    gameTimer = null;
-
-    io.emit("gameStopped");
-});
-
-socket.on("replayGame", () => {
-    gameActive = false;
-    clearInterval(gameTimer);
-    gameTimer = null;
-    winner = null;
-    gameStartTime = null;
-
-    players.forEach(player => {
-        player.progress = 0;
-    });
-
+function sendPlayers() {
     io.emit("playersUpdate", Array.from(players.values()));
-    io.emit("gameReset");
-});
-    if (gameActive) return;
+}
 
-    gameActive = true;
-    winner = null;
-    gameStartTime = Date.now();
-
-    players.forEach(player => {
-        player.progress = 0;
-    });
-
-    io.emit("playersUpdate", Array.from(players.values()));
-    io.emit("gameStarted");
-});
-    socket.on("voiceLevel", (level) => {
-   if (!gameActive) return;
-
-const player = players.get(socket.id);
-
-if (!player) return;
-
-    const strength = Math.max(0, Math.min(1, Number(level) || 0));
-
-    if (strength > 0.12) {
-        player.progress = Math.min(100, player.progress + strength * 2);
+function stopTimer() {
+    if (gameTimer) {
+        clearInterval(gameTimer);
+        gameTimer = null;
     }
+}
 
-    io.emit("playersUpdate", Array.from(players.values()));
-});
+// SOCKET CONNECTION
+io.on("connection", (socket) => {
+
+    // ЖАРЫСТЫ БАСТАУ
+    socket.on("startGame", () => {
+        if (gameActive || winner || players.size === 0) return;
+
+        gameActive = true;
+        gameStartTime = Date.now();
+
+        players.forEach(player => {
+            player.progress = 0;
+        });
+
+        sendPlayers();
+        io.emit("gameStarted");
+
+        stopTimer();
+
+        gameTimer = setInterval(() => {
+            if (!gameActive) return;
+
+            const elapsed = Math.floor(
+                (Date.now() - gameStartTime) / 1000
+            );
+
+            io.emit("timerUpdate", elapsed);
+        }, 1000);
+    });
+
+    // ЖАРЫСТЫ ТОҚТАТУ
+    socket.on("stopGame", () => {
+        gameActive = false;
+        stopTimer();
+
+        io.emit("gameStopped");
+    });
+
+    // ҚАЙТА БАСТАУ
+    socket.on("replayGame", () => {
+        gameActive = false;
+        stopTimer();
+
+        winner = null;
+        gameStartTime = null;
+
+        players.forEach(player => {
+            player.progress = 0;
+        });
+
+        io.emit("timerUpdate", 0);
+        sendPlayers();
+
+        io.emit("gameReset");
+    });
+
+    // МИКРОФОН ДЫБЫСЫ
+    socket.on("voiceLevel", (level) => {
+        if (!gameActive || winner) return;
+
+        const player = players.get(socket.id);
+
+        if (!player) return;
+
+        const strength = Math.max(
+            0,
+            Math.min(1, Number(level) || 0)
+        );
+
+        if (strength > 0.12) {
+            player.progress = Math.min(
+                100,
+                player.progress + strength * 2
+            );
+        }
+
+        // ЖЕҢІМПАЗДЫ АНЫҚТАУ
+        if (player.progress >= 100 && !winner) {
+            player.progress = 100;
+            winner = player;
+            gameActive = false;
+
+            stopTimer();
+
+            io.emit("gameWinner", {
+                name: winner.name,
+                id: winner.id
+            });
+
+            io.emit("gameStopped");
+        }
+
+        sendPlayers();
+    });
+
+    // ОЙЫНШЫНЫ ҚОСУ
     socket.on("joinGame", (name) => {
+        const cleanName = String(name || "").trim().slice(0, 20);
+
+        if (!cleanName) {
+            socket.emit("joinError", "Есіміңізді жазыңыз!");
+            return;
+        }
+
         if (players.size >= 150) {
             socket.emit("joinError", "Ойыншылар саны толды!");
             return;
         }
 
+        if (gameActive || winner) {
+            socket.emit("joinError", "Қазір жарыс жүріп жатыр!");
+            return;
+        }
+
+        if (players.has(socket.id)) return;
+
         const player = {
             id: socket.id,
-            name: String(name).trim().slice(0, 20),
+            name: cleanName,
             progress: 0
         };
 
         players.set(socket.id, player);
 
-        io.emit("playersUpdate", Array.from(players.values()));
+        socket.emit("joined");
+        sendPlayers();
     });
 
+    // ОЙЫНШЫ ШЫҚҚАНДА
     socket.on("disconnect", () => {
         players.delete(socket.id);
-        io.emit("playersUpdate", Array.from(players.values()));
+        sendPlayers();
     });
 
 });
+
 const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
-    console.log(`AIQAI SHU 2.0 іске қосылды: ${PORT}`);
+    console.log("AIQAI SHU 2.0 іске қосылды: " + PORT);
 });
