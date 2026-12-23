@@ -479,22 +479,30 @@ if (gameActive || winner || countdownTimer) {
     io.emit("gameStopped");
 });
     // ҚАЙТА БАСТАУ
-    socket.on("replayGame", () => {
-        gameActive = false;
-        stopTimer();
+  socket.on("replayGame", () => {
+    gameActive = false;
 
-        winner = null;
-        gameStartTime = null;
+    if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        io.emit("countdownCancelled");
+    }
 
-        players.forEach(player => {
-            player.progress = 0;
-        });
+    stopTimer();
 
-        io.emit("timerUpdate", 0);
-        sendPlayers();
+    winner = null;
+    gameStartTime = null;
 
-        io.emit("gameReset");
+    players.forEach(player => {
+        player.progress = 0;
+        player.voiceLevel = 0;
     });
+
+    io.emit("timerUpdate", 0);
+    sendPlayers();
+
+    io.emit("gameReset");
+});
 
     // МИКРОФОН ДЫБЫСЫ
   socket.on("voiceLevel", (level) => {
