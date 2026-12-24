@@ -103,7 +103,26 @@ button:disabled {
 
 <input id="playerName" maxlength="20"
 placeholder="Есіміңізді жазыңыз">
+<h3>🚘 КӨЛІГІҢДІ ТАҢДА</h3>
 
+<div id="vehicleList">
+    <button type="button" onclick="selectVehicle('🏎️', this)">🏎️</button>
+    <button type="button" onclick="selectVehicle('🚗', this)">🚗</button>
+    <button type="button" onclick="selectVehicle('🚕', this)">🚕</button>
+    <button type="button" onclick="selectVehicle('🚙', this)">🚙</button>
+    <button type="button" onclick="selectVehicle('🚓', this)">🚓</button>
+    <button type="button" onclick="selectVehicle('🚒', this)">🚒</button>
+    <button type="button" onclick="selectVehicle('🚑', this)">🚑</button>
+    <button type="button" onclick="selectVehicle('🚜', this)">🚜</button>
+    <button type="button" onclick="selectVehicle('🏍️', this)">🏍️</button>
+    <button type="button" onclick="selectVehicle('🚘', this)">🚘</button>
+    <button type="button" onclick="selectVehicle('🚐', this)">🚐</button>
+    <button type="button" onclick="selectVehicle('🚛', this)">🚛</button>
+    <button type="button" onclick="selectVehicle('🚀', this)">🚀</button>
+    <button type="button" onclick="selectVehicle('🛸', this)">🛸</button>
+    <button type="button" onclick="selectVehicle('✈️', this)">✈️</button>
+    <button type="button" onclick="selectVehicle('🚁', this)">🚁</button>
+</div>
 <button id="joinBtn" onclick="joinGame()">ҚОСЫЛУ</button>
 
 <button id="micBtn" onclick="startMicrophone()" disabled>
@@ -117,6 +136,19 @@ placeholder="Есіміңізді жазыңыз">
 const socket = io();
 
 let joined = false;
+let selectedVehicle = "🏎️";
+
+function selectVehicle(vehicle, button) {
+    selectedVehicle = vehicle;
+
+    document.querySelectorAll("#vehicleList button").forEach(btn => {
+        btn.style.border = "2px solid transparent";
+        btn.style.background = "#1b2945";
+    });
+
+    button.style.border = "2px solid #00e5ff";
+    button.style.background = "#07506b";
+}
 let audioContext = null;
 let microphoneStream = null;
 let micInterval = null;
@@ -131,7 +163,7 @@ function joinGame() {
 
     if (joined) return;
 
-    socket.emit("joinGame", name);
+    socket.emit("joinGame", name, selectedVehicle);
 }
 
 socket.on("joined", () => {
