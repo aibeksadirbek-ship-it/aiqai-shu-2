@@ -352,7 +352,6 @@ player.progress = Math.min(
     100,
     player.progress + strength * 0.3
 );
-);
         }
 
        // БАРЛЫҚ ҚАТЫСУШЫ МӘРЕГЕ ЖЕТУІ КЕРЕК
