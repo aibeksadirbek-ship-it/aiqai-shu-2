@@ -622,6 +622,35 @@ transform: translateX(0);
         transform: scale(1);
     }
 }
+/* АЛТЫН ЖАРҚЫЛ */
+.award-cup {
+    animation: cupGlow 1.2s infinite alternate;
+}
+
+@keyframes cupGlow {
+    from {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px gold);
+    }
+    to {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 40px gold);
+    }
+}
+
+/* МЕДАЛЬ АНИМАЦИЯСЫ */
+.award-medal {
+    animation: medalBounce 0.8s infinite alternate;
+}
+
+@keyframes medalBounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-15px);
+    }
+}
 </style>
 </head>
 
