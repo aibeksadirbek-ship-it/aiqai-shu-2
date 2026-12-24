@@ -343,7 +343,17 @@ button:hover {
     z-index: 3;
     font-size: 36px;
     line-height: 45px;
-    animation: carBounce 0.18s infinite alternate;
+    transform: scaleX(-1);
+    animation: carBounceRight 0.18s infinite alternate;
+}
+
+@keyframes carBounceRight {
+    from {
+        transform: scaleX(-1) translateY(-1px);
+    }
+    to {
+        transform: scaleX(-1) translateY(2px);
+    }
 }
 
 /* АРТЫНДАҒЫ ҰШҚЫН */
