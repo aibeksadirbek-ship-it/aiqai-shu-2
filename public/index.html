@@ -913,7 +913,8 @@ socket.on("gameWinner", data => {
 // ҚАЙТА БАСТАУ
 socket.on("gameReset", () => {
     hideCountdown();
-
+document.getElementById("awardScreen").style.display = "none";
+document.getElementById("awardWinnerName").textContent = "";
     timerElement.textContent = "00:00";
     winnerElement.textContent = "";
 
