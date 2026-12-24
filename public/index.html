@@ -898,6 +898,16 @@ socket.on("timerUpdate", seconds => {
 socket.on("gameWinner", data => {
     winnerElement.textContent =
         "🏆 ЖЕҢІМПАЗ: " + data.name;
+
+    const awardScreen =
+        document.getElementById("awardScreen");
+
+    const awardWinnerName =
+        document.getElementById("awardWinnerName");
+
+    awardWinnerName.textContent = data.name;
+
+    awardScreen.style.display = "flex";
 });
 
 // ҚАЙТА БАСТАУ
