@@ -474,54 +474,59 @@ function renderPlayers(players) {
         ? "БЕЛСЕНДІ"
         : "КҮТУДЕ";
 
-    playersContainer.innerHTML = sortedPlayers.map(
-        (player, index) => {
-            const progress = Math.max(
-                0,
-                Math.min(100, Number(player.progress) || 0)
-            );
+   
+playersContainer.innerHTML = sortedPlayers.map(
+    (player, index) => {
+        const progress = Math.max(
+            0,
+            Math.min(100, Number(player.progress) || 0)
+        );
 
-            const level = Math.max(
-                0,
-                Math.min(100, Number(player.voiceLevel) || 0)
-            );
+        const level = Math.max(
+            0,
+            Math.min(100, Number(player.voiceLevel) || 0)
+        );
 
-            return `
-                <div class="player">
-                    <div class="player-top">
-                        <div class="player-name">
-                            ${index + 1}. ${escapeHTML(player.name)}
-                        </div>
-
-                        <div class="rank">
-                            ${progress.toFixed(0)}%
-                        </div>
+        return `
+            <div class="player">
+                <div class="player-top">
+                    <div class="player-name">
+                        ${index + 1}. ${escapeHTML(player.name)}
                     </div>
 
-                    <div class="car">🏎️</div>
-
-                    <div class="progress-bg">
-                        <div
-                            class="progress-fill"
-                            style="width: ${progress}%"
-                        ></div>
-                    </div>
-
-                    <div class="player-bottom">
-                        <span>🎤 Дауыс деңгейі</span>
-                        <span>${level}%</span>
-                    </div>
-
-                    <div class="mic-level">
-                        <div
-                            class="mic-fill"
-                            style="width: ${level}%"
-                        ></div>
+                    <div class="rank">
+                        ${progress.toFixed(0)}%
                     </div>
                 </div>
-            `;
-        }
-    ).join("");
+
+                <div class="race-track">
+                    <div class="track-line"></div>
+
+                    <div class="race-car"
+                         style="left: ${progress * 0.88}%">
+                        <div class="car-sparks"></div>
+                        <div class="car-flame"></div>
+                        <div class="car-body">🏎️</div>
+                    </div>
+
+                    <div class="finish-line">🏁</div>
+                </div>
+
+                <div class="player-bottom">
+                    <span>🎤 Дауыс деңгейі</span>
+                    <span>${level}%</span>
+                </div>
+
+                <div class="mic-level">
+                    <div class="mic-fill"
+                         style="width: ${level}%">
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+).join("");
+
 }
 
 function escapeHTML(value) {
