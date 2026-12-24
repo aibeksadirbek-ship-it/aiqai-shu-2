@@ -555,15 +555,21 @@ button:hover {
         black 0% 50%
     ) 0 / 12px 12px;
 }
-/* КӨЛІКТІҢ СТАРТТАҒЫ ОРНЫ */
+/* КӨЛІКТІҢ ҚОЗҒАЛЫСЫ */
 .lane-road {
     position: relative;
+    width: 100%;
     overflow: hidden;
 }
 
 .lane-road .race-car {
+    position: absolute;
     left: 0;
-    max-width: 65px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 65px;
+    height: 45px;
+    z-index: 3;
     transition: left 0.25s linear;
 }
 
