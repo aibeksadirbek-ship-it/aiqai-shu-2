@@ -623,7 +623,7 @@ playersContainer.innerHTML = sortedPlayers.map(
                          style="left: ${progress * 0.88}%">
                         <div class="car-sparks"></div>
                         <div class="car-flame"></div>
-                        <div class="car-body">🏎️</div>
+                    <div class="car-body">${escapeHTML(player.vehicle || "🏎️")}</div>
                     </div>
 
                     <div class="finish-line">🏁</div>
