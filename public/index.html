@@ -299,6 +299,112 @@ button:hover {
         padding: 10px;
     }
 }
+
+/* ЖАРЫС ТРАССАСЫ */
+.race-track {
+    position: relative;
+    width: 100%;
+    height: 85px;
+    margin: 18px 0;
+    background: linear-gradient(
+        180deg,
+        #343b49,
+        #171e2c 45%,
+        #343b49
+    );
+    border: 2px solid #66758b;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 15px #00cfff33;
+}
+
+/* ЖОЛДЫҢ ОРТАЛЫҚ БЕЛГІЛЕРІ */
+.track-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    border-top: 3px dashed #ffffff88;
+}
+
+/* МАШИНА */
+.race-car {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 65px;
+    height: 45px;
+    transition: left 0.25s linear;
+}
+
+.car-body {
+    position: relative;
+    z-index: 3;
+    font-size: 36px;
+    line-height: 45px;
+    animation: carBounce 0.18s infinite alternate;
+}
+
+/* АРТЫНДАҒЫ ҰШҚЫН */
+.car-sparks {
+    position: absolute;
+    top: 50%;
+    right: 48px;
+    width: 45px;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff3b00,
+        #ffb000,
+        #fff
+    );
+    filter: blur(2px);
+    animation: sparkMove 0.15s infinite alternate;
+}
+
+/* ЖАЛЫН */
+.car-flame {
+    position: absolute;
+    top: 17px;
+    right: 48px;
+    width: 30px;
+    height: 13px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff3b00,
+        #ffec00
+    );
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    animation: flameMove 0.12s infinite alternate;
+}
+
+.finish-line {
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    font-size: 30px;
+}
+
+@keyframes carBounce {
+    from { transform: translateY(-1px); }
+    to { transform: translateY(2px); }
+}
+
+@keyframes sparkMove {
+    from { opacity: 0.5; transform: scaleX(0.6); }
+    to { opacity: 1; transform: scaleX(1.2); }
+}
+
+@keyframes flameMove {
+    from { opacity: 0.6; transform: scaleX(0.7); }
+    to { opacity: 1; transform: scaleX(1.2); }
+}
+
 </style>
 </head>
 
