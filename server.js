@@ -348,7 +348,10 @@ const cleanVehicle = allowedVehicles.includes(vehicle)
        if (gameActive && strength > 0.12) {
     player.progress = Math.min(
     100,
-    player.progress + strength * 0.5
+player.progress = Math.min(
+    100,
+    player.progress + strength * 0.3
+);
 );
         }
 
