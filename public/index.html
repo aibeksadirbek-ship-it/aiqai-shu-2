@@ -415,7 +415,91 @@ button:hover {
     z-index: 2;
     font-size: 30px;
 }
+/* ОРТАҚ ЖАРЫС ТРАССАСЫ */
+.shared-track {
+    position: relative;
+    width: 100%;
+    padding: 15px;
+    background: #080d1b;
+    border: 2px solid #168cff;
+    border-radius: 16px;
+    overflow: hidden;
+}
 
+/* ҚАТЫСУШЫНЫҢ ЖОЛАҒЫ */
+.race-lane {
+    position: relative;
+    min-height: 90px;
+    padding: 8px 0;
+    border-bottom: 2px dashed #64748b;
+}
+
+/* ҚАТЫСУШЫНЫҢ АТЫ */
+.lane-info {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+/* ЖОЛ */
+.lane-road {
+    position: relative;
+    height: 48px;
+    background: linear-gradient(
+        180deg,
+        #424b5b,
+        #171e2c,
+        #424b5b
+    );
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+/* ЖОЛ БЕЛГІЛЕРІ */
+.lane-road::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    border-top: 2px dashed #ffffff88;
+}
+
+/* КӨЛІК */
+.race-lane .race-car {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 65px;
+    height: 45px;
+    z-index: 3;
+    transition: left 0.25s linear;
+}
+
+/* МӘРЕ */
+.shared-track > .finish-line {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    bottom: 15px;
+    z-index: 5;
+    width: 12px;
+    font-size: 0;
+    background: repeating-conic-gradient(
+        white 0% 25%,
+        black 0% 50%
+    ) 0 / 12px 12px;
+}
+
+/* МИКРОФОН */
+.lane-mic {
+    color: #00eaff;
+    font-size: 13px;
+    margin-top: 4px;
+}
 </style>
 </head>
 
