@@ -295,12 +295,13 @@ const cleanVehicle = allowedVehicles.includes(vehicle)
 
         if (players.has(socket.id)) return;
 
-        const player = {
-            id: socket.id,
-            name: cleanName,
-            progress: 0,
-            voiceLevel: 0
-        };
+       const player = {
+    id: socket.id,
+    name: cleanName,
+    vehicle: cleanVehicle,
+    progress: 0,
+    voiceLevel: 0
+};
 
         players.set(socket.id, player);
 
