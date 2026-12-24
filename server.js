@@ -352,21 +352,35 @@ const cleanVehicle = allowedVehicles.includes(vehicle)
             );
         }
 
-        // ЖЕҢІМПАЗ
-        if (gameActive && player.progress >= 100 && !winner) {
-            player.progress = 100;
-            winner = player;
-            gameActive = false;
+       // БАРЛЫҚ ҚАТЫСУШЫ МӘРЕГЕ ЖЕТУІ КЕРЕК
+if (gameActive && player.progress >= 100) {
+    player.progress = 100;
 
-            stopTimer();
+    // Бірінші жеткен қатысушыны есте сақтау
+    if (!winner) {
+        winner = player;
+    }
 
-            io.emit("gameWinner", {
-                name: player.name,
-                id: player.id
-            });
+    // Барлық қатысушы мәреге жетті ме?
+    const allFinished = [...players.values()].every(
+        p => p.progress >= 100
+    );
 
-            io.emit("gameStopped");
-        }
+    // Барлығы жеткенде ғана ойынды аяқтау
+    if (allFinished) {
+        gameActive = false;
+
+        stopTimer();
+
+        io.emit("gameWinner", {
+            name: winner.name,
+            id: winner.id,
+            vehicle: winner.vehicle
+        });
+
+        io.emit("gameStopped");
+    }
+}
 
         sendPlayers();
     });
