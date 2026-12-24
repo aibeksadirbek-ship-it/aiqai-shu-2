@@ -814,8 +814,8 @@ playersContainer.innerHTML = `
 
                     <div class="lane-road">
  <div class="race-car"
-style="left: calc(${progress} * (100% - 65px) / 100)"
-                            <div class="car-sparks"></div>
+style="left: calc(${progress}% - ${progress * 0.65}px)">
+    <div class="car-sparks"></div>
                             <div class="car-flame"></div>
                             <div class="car-body">
                                 ${escapeHTML(player.vehicle || "🏎️")}
