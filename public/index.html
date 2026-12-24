@@ -560,7 +560,68 @@ transform: translateX(0);
     z-index: 3;
     transition: left 0.25s linear;
 }
+/* МАРАПАТТАУ ЭКРАНЫ */
+#awardScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #172b55, #050817 75%);
+    color: white;
+    text-align: center;
+}
 
+.award-content {
+    animation: awardAppear 1s ease;
+}
+
+.award-cup {
+    font-size: 110px;
+    filter: drop-shadow(0 0 25px gold);
+}
+
+.award-content h1 {
+    color: #ffd700;
+    font-size: 65px;
+    text-shadow: 0 0 25px orange;
+    margin: 10px;
+}
+
+.award-content h2 {
+    font-size: 35px;
+    color: #00d9ff;
+}
+
+#awardWinnerName {
+    font-size: 55px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 20px #00cfff;
+    margin: 20px;
+}
+
+.award-medal {
+    font-size: 85px;
+}
+
+.award-content p {
+    color: #00d9ff;
+    font-size: 25px;
+    letter-spacing: 5px;
+}
+
+@keyframes awardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
 </style>
 </head>
 
