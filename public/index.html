@@ -347,62 +347,64 @@ button:hover {
 }
 
 /* АРТЫНДАҒЫ ҰШҚЫН */
+
 .car-sparks {
     position: absolute;
     top: 50%;
     right: 48px;
-    width: 45px;
-    height: 5px;
+    width: 55px;
+    height: 7px;
     background: linear-gradient(
         90deg,
         transparent,
-        #ff3b00,
-        #ffb000,
+        #ff2400,
+        #ff9500,
+        #fff700,
         #fff
     );
     filter: blur(2px);
-    animation: sparkMove 0.15s infinite alternate;
+    box-shadow: 0 0 12px #ff6500;
+    animation: sparkMove 0.12s infinite alternate;
 }
 
-/* ЖАЛЫН */
 .car-flame {
     position: absolute;
-    top: 17px;
+    top: 15px;
     right: 48px;
-    width: 30px;
-    height: 13px;
+    width: 38px;
+    height: 17px;
     background: linear-gradient(
         90deg,
         transparent,
-        #ff3b00,
-        #ffec00
+        #ff2400,
+        #ff9500,
+        #fff700
     );
     clip-path: polygon(100% 0, 0 50%, 100% 100%);
-    animation: flameMove 0.12s infinite alternate;
-}
-
-.finish-line {
-    position: absolute;
-    right: 3px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    font-size: 30px;
-}
-
-@keyframes carBounce {
-    from { transform: translateY(-1px); }
-    to { transform: translateY(2px); }
+    filter: drop-shadow(0 0 7px #ff6500);
+    animation: flameMove 0.09s infinite alternate;
 }
 
 @keyframes sparkMove {
-    from { opacity: 0.5; transform: scaleX(0.6); }
-    to { opacity: 1; transform: scaleX(1.2); }
+    from {
+        opacity: 0.5;
+        transform: scaleX(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1.4);
+    }
 }
 
 @keyframes flameMove {
-    from { opacity: 0.6; transform: scaleX(0.7); }
-    to { opacity: 1; transform: scaleX(1.2); }
+    from {
+        opacity: 0.6;
+        transform: scaleX(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1.3);
+    }
 }
 
 </style>
