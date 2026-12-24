@@ -94,6 +94,28 @@ button:disabled {
     margin-top: 25px;
     color: #00eaff;
 }
+#vehicleList {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 350px;
+    margin: 15px auto;
+}
+
+#vehicleList button {
+    width: 100%;
+    margin: 0;
+    padding: 12px 5px;
+    font-size: 30px;
+    background: #172b4d;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+#vehicleList button:active {
+    transform: scale(0.92);
+}
 </style>
 </head>
 <body>
