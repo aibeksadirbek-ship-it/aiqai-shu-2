@@ -345,7 +345,7 @@ const cleanVehicle = allowedVehicles.includes(vehicle)
 
         player.voiceLevel = Math.round(strength * 100);
 
-        if (gameActive && !winner && strength > 0.12) {
+       if (gameActive && strength > 0.12) {
             player.progress = Math.min(
                 100,
                 player.progress + strength * 2
