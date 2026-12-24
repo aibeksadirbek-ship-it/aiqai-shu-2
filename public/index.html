@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -15,254 +16,288 @@ body {
     background: #080b18;
     color: white;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 header {
-    padding: 18px;
+    padding: 22px;
     text-align: center;
-    background: #111a35;
-    border-bottom: 2px solid #00eaff;
+    background: linear-gradient(90deg, #07152e, #101b38, #07152e);
+    border-bottom: 2px solid #00d9ff;
+    box-shadow: 0 0 25px #00bfff55;
 }
 
-h1 {
+header h1 {
     margin: 0;
+    font-size: clamp(28px, 4vw, 52px);
     color: #00eaff;
-    font-size: 38px;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 18px #00bfff;
 }
 
-.top {
+header p {
+    color: #a8c8e8;
+    margin-bottom: 0;
+    letter-spacing: 3px;
+}
+
+.topbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    padding: 15px 25px;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px;
 }
 
 .info {
-    background: #172344;
-    padding: 15px;
+    background: #111c35;
+    border: 1px solid #174b75;
+    padding: 13px 24px;
     border-radius: 12px;
-    font-size: 20px;
+    font-size: 18px;
 }
 
-#startBtn {
-    background: #ff168c;
-    color: white;
-    border: none;
-    padding: 16px 35px;
-    font-size: 22px;
-    border-radius: 12px;
-    cursor: pointer;
+.info strong {
+    color: #00eaff;
 }
 
-#players {
+.status {
+    color: #00ff9d;
+}
+
+main {
+    padding: 20px;
+}
+
+.section-title {
+    color: #00eaff;
+    text-align: center;
+    font-size: 25px;
+    margin: 15px 0 25px;
+}
+
+.players {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 18px;
-    padding: 25px;
 }
 
 .player {
-    background: linear-gradient(145deg, #172344, #0c1530);
-    border: 2px solid #00eaff;
+    background: linear-gradient(145deg, #111d38, #0b1226);
+    border: 1px solid #14527d;
     border-radius: 16px;
-    padding: 16px;
-    text-align: center;
-    box-shadow: 0 0 12px rgba(0, 234, 255, 0.2);
+    padding: 18px;
+    box-shadow: 0 0 14px #00bfff22;
 }
 
-.player {
-    background: #172344;
-    border: 1px solid #28436d;
-    border-radius: 12px;
-    padding: 12px;
-    text-align: center;
+.player-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-name {
+    font-size: 21px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.rank {
+    color: #00eaff;
+    font-weight: bold;
 }
 
 .car {
-    font-size: 35px;
+    font-size: 36px;
+    margin: 15px 0 8px;
 }
 
-.name {
-    font-size: 15px;
-    margin: 8px 0;
-}
-
-.bar {
-    height: 9px;
-    background: #35415c;
-    border-radius: 10px;
+.progress-bg {
+    height: 17px;
+    background: #25304b;
+    border-radius: 20px;
     overflow: hidden;
 }
 
-.progress {
-    width: 0%;
+.progress-fill {
     height: 100%;
-    background: #00eaff;
-}
-.progress {
     width: 0%;
-    height: 100%;
-    background: #00eaff;
-}
-#qrPanel {
-    text-align: center;
-    margin: 25px auto;
-    padding: 20px;
-    background: #111a35;
-    border: 2px solid #00eaff;
+    background: linear-gradient(90deg, #007bff, #00f0ff);
     border-radius: 20px;
-    max-width: 500px;
+    transition: width 0.25s;
 }
 
-#qrPanel h2 {
-    color: #00eaff;
+.player-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: #b7c7df;
+    font-size: 14px;
+}
+
+.mic-level {
+    height: 7px;
+    background: #26324c;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.mic-fill {
+    height: 100%;
+    width: 0%;
+    background: #00ff9d;
+    transition: width 0.1s;
+}
+
+.empty {
+    text-align: center;
+    color: #8192b1;
+    padding: 50px 10px;
     font-size: 22px;
+    grid-column: 1 / -1;
 }
 
-#qrPanel img {
-    width: 280px;
-    height: 280px;
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    padding: 25px;
+}
+
+.panel {
+    background: #101a32;
+    border: 1px solid #174b75;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 0 18px #00bfff22;
+}
+
+.panel h2 {
+    color: #00eaff;
+    margin-top: 0;
+}
+
+.qr {
+    width: 230px;
+    max-width: 100%;
     background: white;
     padding: 10px;
-    border-radius: 15px;
+    border-radius: 12px;
 }
 
-#qrPanel p {
+.join-link {
+    display: block;
     color: #00eaff;
-    font-size: 20px;
-    font-weight: bold;
-}
-@media (max-width: 1000px) {
-    #players {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    overflow-wrap: anywhere;
+    margin-top: 12px;
 }
 
-@media (max-width: 600px) {
-    #players {
-        grid-template-columns: 1fr;
-    }
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
 }
-/* COUNTDOWN FULL SCREEN */
+
+button {
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+.start {
+    background: linear-gradient(90deg, #007bff, #00c8ff);
+}
+
+.stop {
+    background: linear-gradient(90deg, #bd1739, #ff3159);
+}
+
+.replay {
+    background: linear-gradient(90deg, #7b2cff, #b64bff);
+}
+
+.timer {
+    font-size: 55px;
+    font-weight: bold;
+    color: #00eaff;
+    text-shadow: 0 0 18px #00bfff;
+    margin: 15px 0;
+}
+
+.winner {
+    font-size: 25px;
+    color: #ffd84d;
+    margin-top: 20px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* КЕРІ САНАУ ЭКРАНЫ */
 
 #countdownScreen {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 99999;
-    background:
-        radial-gradient(circle at center, #18264b 0%, #050713 65%, #000 100%);
-    overflow: hidden;
+    z-index: 9999;
+    background: radial-gradient(circle, #102b55, #030711 75%);
     align-items: center;
     justify-content: center;
-}
-
-.countdown-content {
-    position: relative;
-    z-index: 5;
-    text-align: center;
-}
-
-.countdown-label {
-    color: #00eaff;
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 12px;
-    text-shadow: 0 0 20px #00eaff;
+    flex-direction: column;
 }
 
 #countdownNumber {
-    font-size: clamp(180px, 35vw, 420px);
+    font-size: clamp(100px, 25vw, 260px);
     font-weight: 900;
-    color: white;
-    line-height: 1;
+    color: #00eaff;
     text-shadow:
-        0 0 15px #00eaff,
-        0 0 40px #00eaff,
-        0 0 100px #ff168c;
-    animation: countdownPulse 0.8s ease-in-out;
+        0 0 20px #00eaff,
+        0 0 60px #008cff,
+        0 0 120px #008cff;
+    animation: countdownPulse 0.8s ease;
 }
 
-.countdown-subtitle {
-    color: #ff168c;
-    font-size: 22px;
+#countdownLabel {
+    font-size: clamp(20px, 4vw, 40px);
     letter-spacing: 8px;
-    font-weight: bold;
-}
-
-.laser {
-    position: absolute;
-    width: 150%;
-    height: 5px;
-    filter: blur(3px);
-}
-
-.laser1 {
-    background: #00eaff;
-    box-shadow: 0 0 30px #00eaff;
-    transform: rotate(-25deg);
-    top: 25%;
-    left: -20%;
-}
-
-.laser2 {
-    background: #ff168c;
-    box-shadow: 0 0 30px #ff168c;
-    transform: rotate(25deg);
-    bottom: 25%;
-    right: -20%;
+    color: white;
 }
 
 @keyframes countdownPulse {
     0% {
-        transform: scale(2);
+        transform: scale(0.3);
         opacity: 0;
     }
     60% {
-        transform: scale(0.9);
+        transform: scale(1.2);
         opacity: 1;
     }
     100% {
         transform: scale(1);
-        opacity: 1;
-    }
-}
-/* GO FLASH EFFECT */
-
-#countdownScreen.flash {
-    animation: raceFlash 0.55s ease-out;
-}
-
-@keyframes raceFlash {
-    0% {
-        background: #ffffff;
-        filter: brightness(5);
-    }
-
-    35% {
-        background: #00eaff;
-        filter: brightness(3);
-    }
-
-    65% {
-        background: #ff168c;
-        filter: brightness(2);
-    }
-
-    100% {
-        background: #050713;
-        filter: brightness(1);
     }
 }
 
-#countdownNumber.go-effect {
-    color: #00ff75 !important;
-    text-shadow:
-        0 0 20px #00ff75,
-        0 0 60px #00ff75,
-        0 0 120px #ffffff;
-    transform: scale(1.4);
+@media (max-width: 600px) {
+    main {
+        padding: 10px;
+    }
+
+    .dashboard {
+        padding: 10px;
+    }
 }
 </style>
 </head>
@@ -270,133 +305,297 @@ h1 {
 <body>
 
 <header>
-    <h1>🏁 AIQAI SHU 2.0 🏁</h1>
+    <h1>🏁 AIQAI SHU 2.0</h1>
+    <p>ДАУЫСЫҢДЫ ҚОС — ЖЕҢІСКЕ ЖЕТ!</p>
 </header>
-<!-- FULL SCREEN COUNTDOWN -->
+
+<div class="topbar">
+    <div class="info">
+        👥 ҚАТЫСУШЫЛАР:
+        <strong><span id="count">0</span> / 150</strong>
+    </div>
+
+    <div class="info">
+        🎤 МИКРОФОН:
+        <strong id="micStatus" class="status">КҮТУДЕ</strong>
+    </div>
+
+    <div class="info">
+        🏁 ОЙЫН:
+        <strong id="gameStatus">ТОҚТАТЫЛДЫ</strong>
+    </div>
+</div>
+
+<main>
+    <h2 class="section-title">🏎️ ЖАРЫС АЛАҢЫ</h2>
+    <div class="players" id="players">
+        <div class="empty">Қатысушылар күтілуде...</div>
+    </div>
+</main>
+
+<section class="dashboard">
+
+    <div class="panel">
+        <h2>📱 ОЙЫНҒА ҚОСЫЛУ</h2>
+
+        <img
+            class="qr"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=350x350&data=https%3A%2F%2Faiqai-shu-2.onrender.com%2Fjoin"
+            alt="AIQAI SHU QR коды"
+        >
+
+        <a
+            class="join-link"
+            href="https://aiqai-shu-2.onrender.com/join"
+            target="_blank"
+        >
+            https://aiqai-shu-2.onrender.com/join
+        </a>
+
+        <p>QR кодты сканерлеп, ойынға қосылыңыз!</p>
+    </div>
+
+    <div class="panel">
+        <h2>🎮 ҰЙЫМДАСТЫРУШЫ ПАНЕЛІ</h2>
+
+        <div class="timer" id="timer">00:00</div>
+
+        <div class="controls">
+            <button class="start" id="startGameBtn">
+                ▶ ЖАРЫСТЫ БАСТАУ
+            </button>
+
+            <button class="stop" id="stopGameBtn">
+                ⏹ ЖАРЫСТЫ ТОҚТАТУ
+            </button>
+
+            <button class="replay" id="replayGameBtn">
+                🔄 ҚАЙТА БАСТАУ
+            </button>
+        </div>
+
+        <div class="winner" id="winner"></div>
+    </div>
+
+</section>
+
 <div id="countdownScreen">
-    <div class="laser laser1"></div>
-    <div class="laser laser2"></div>
-    <div class="countdown-content">
-        <div class="countdown-label">AIQAI SHU 2.0</div>
-        <div id="countdownNumber">3</div>
-        <div class="countdown-subtitle">GET READY FOR THE RACE</div>
-    </div>
-</div>
-<div class="top">
-    <div class="info">
-        👥 ҚАТЫСУШЫЛАР: <span id="count">0</span> / 150
-    </div>
-
-    <div class="info">
-        🎤 МИКРОФОН: ДАЙЫН
-    </div>
-
-    <button id="startBtn">🚦 СТАРТ</button>
+    <div id="countdownLabel">ЖАРЫС БАСТАЛАДЫ</div>
+    <div id="countdownNumber">3</div>
 </div>
 
-<div id="players"></div>
-    <div id="qrPanel">
-    <h2>📱 ОЙЫНҒА ҚОСЫЛУ ҮШІН QR-КОДТЫ СКАНЕРЛЕҢІЗ</h2>
-
-    <img
-        src="https://api.qrserver.com/v1/create-qr-code/?size=350x350&data=https%3A%2F%2Faiqai-shu-2.onrender.com%2Fjoin"
-        alt="AIQAI SHU QR CODE"
-    >
-
-    <p>AIQAI SHU 2.0</p>
-</div>
-<div id="hostPanel">
-    <h2>🎛️ ҰЙЫМДАСТЫРУШЫ ПАНЕЛІ</h2>
-
-    <button id="startGameBtn">🚦 ЖАРЫСТЫ БАСТАУ</button>
-
-    <button id="stopGameBtn">🛑 ЖАРЫСТЫ ТОҚТАТУ</button>
-
-    <button id="replayGameBtn">🔄 ҚАЙТА БАСТАУ</button>
-
-    <h2 id="timer">⏱️ 00:00</h2>
-
-    <h2 id="winner"></h2>
-</div>
 <script src="/socket.io/socket.io.js"></script>
+
 <script>
 const socket = io();
-let countdownInterval = null;
 
-function showCountdown() {
-    const screen = document.getElementById("countdownScreen");
-    const number = document.getElementById("countdownNumber");
+const playersContainer = document.getElementById("players");
+const countElement = document.getElementById("count");
+const gameStatus = document.getElementById("gameStatus");
+const micStatus = document.getElementById("micStatus");
+const timerElement = document.getElementById("timer");
+const winnerElement = document.getElementById("winner");
 
-    screen.style.display = "flex";
+const countdownScreen =
+    document.getElementById("countdownScreen");
 
-    let count = 3;
+const countdownNumber =
+    document.getElementById("countdownNumber");
 
-    number.textContent = count;
+let countdownTimeout = null;
+let currentPlayers = [];
 
-    number.style.animation = "none";
-    void number.offsetWidth;
-    number.style.animation = "countdownPulse 0.8s ease-in-out";
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remaining = seconds % 60;
 
-    countdownInterval = setInterval(() => {
-        count--;
-
-        if (count > 0) {
-            number.textContent = count;
-
-            number.style.animation = "none";
-            void number.offsetWidth;
-            number.style.animation = "countdownPulse 0.8s ease-in-out";
-        } else {
-            clearInterval(countdownInterval);
-            countdownInterval = null;
-
-            number.textContent = "GO!";
-
-            number.style.color = "#00ff75";
-            number.style.animation = "countdownPulse 0.8s ease-in-out";
-
-            setTimeout(() => {
-                screen.style.display = "none";
-                number.style.color = "white";
-            }, 1200);
-        }
-    }, 1000);
+    return String(minutes).padStart(2, "0") +
+        ":" +
+        String(remaining).padStart(2, "0");
 }
-socket.on("countdownUpdate", value => {
-    const screen = document.getElementById("countdownScreen");
-    const number = document.getElementById("countdownNumber");
 
-    screen.style.display = "flex";
-    number.textContent = value;
+function showCountdown(value) {
+    countdownScreen.style.display = "flex";
 
-    number.style.animation = "none";
-    void number.offsetWidth;
-    number.style.animation = "countdownPulse 0.8s ease-in-out";
+    countdownNumber.textContent = value;
+
+    countdownNumber.style.animation = "none";
+    void countdownNumber.offsetWidth;
+    countdownNumber.style.animation = "countdownPulse 0.8s ease";
+
+    if (countdownTimeout) {
+        clearTimeout(countdownTimeout);
+    }
 
     if (value === "GO!") {
-        screen.classList.add("flash");
-        number.classList.add("go-effect");
+        document.getElementById("countdownLabel").textContent =
+            "АЛҒА!";
 
-        setTimeout(() => {
-            screen.style.display = "none";
-            screen.classList.remove("flash");
-            number.classList.remove("go-effect");
-            number.style.color = "white";
-        }, 1200);
+        countdownTimeout = setTimeout(() => {
+            countdownScreen.style.display = "none";
+        }, 1000);
+    } else {
+        document.getElementById("countdownLabel").textContent =
+            "ЖАРЫС БАСТАЛАДЫ";
     }
-});
-socket.on("countdownCancelled", () => {
-    const screen = document.getElementById("countdownScreen");
-    const number = document.getElementById("countdownNumber");
+}
 
-    screen.style.display = "none";
-    screen.classList.remove("flash");
-    number.classList.remove("go-effect");
-    number.style.color = "white";
+function hideCountdown() {
+    if (countdownTimeout) {
+        clearTimeout(countdownTimeout);
+        countdownTimeout = null;
+    }
+
+    countdownScreen.style.display = "none";
+}
+
+function renderPlayers(players) {
+    currentPlayers = players || [];
+
+    countElement.textContent = currentPlayers.length;
+
+    const sortedPlayers = [...currentPlayers].sort(
+        (a, b) => (b.progress || 0) - (a.progress || 0)
+    );
+
+    if (sortedPlayers.length === 0) {
+        playersContainer.innerHTML =
+            '<div class="empty">Қатысушылар күтілуде...</div>';
+
+        micStatus.textContent = "КҮТУДЕ";
+        return;
+    }
+
+    const activeMic = sortedPlayers.some(
+        player => (player.voiceLevel || 0) > 0
+    );
+
+    micStatus.textContent = activeMic
+        ? "БЕЛСЕНДІ"
+        : "КҮТУДЕ";
+
+    playersContainer.innerHTML = sortedPlayers.map(
+        (player, index) => {
+            const progress = Math.max(
+                0,
+                Math.min(100, Number(player.progress) || 0)
+            );
+
+            const level = Math.max(
+                0,
+                Math.min(100, Number(player.voiceLevel) || 0)
+            );
+
+            return `
+                <div class="player">
+                    <div class="player-top">
+                        <div class="player-name">
+                            ${index + 1}. ${escapeHTML(player.name)}
+                        </div>
+
+                        <div class="rank">
+                            ${progress.toFixed(0)}%
+                        </div>
+                    </div>
+
+                    <div class="car">🏎️</div>
+
+                    <div class="progress-bg">
+                        <div
+                            class="progress-fill"
+                            style="width: ${progress}%"
+                        ></div>
+                    </div>
+
+                    <div class="player-bottom">
+                        <span>🎤 Дауыс деңгейі</span>
+                        <span>${level}%</span>
+                    </div>
+
+                    <div class="mic-level">
+                        <div
+                            class="mic-fill"
+                            style="width: ${level}%"
+                        ></div>
+                    </div>
+                </div>
+            `;
+        }
+    ).join("");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// ҚАТЫСУШЫЛАРДЫ ҚАБЫЛДАУ
+socket.on("playersUpdate", players => {
+    renderPlayers(players);
 });
+
+// КЕРІ САНАУ
+socket.on("countdownUpdate", value => {
+    showCountdown(value);
+});
+
+// КЕРІ САНАУДЫ БОЛДЫРМАУ
+socket.on("countdownCancelled", () => {
+    hideCountdown();
+});
+
+// ЖАРЫС БАСТАЛДЫ
+socket.on("gameStarted", () => {
+    hideCountdown();
+
+    gameStatus.textContent = "ЖҮРІП ЖАТЫР";
+    gameStatus.style.color = "#00ff9d";
+
+    winnerElement.textContent = "";
+});
+
+// ЖАРЫС ТОҚТАДЫ
+socket.on("gameStopped", () => {
+    hideCountdown();
+
+    gameStatus.textContent = "ТОҚТАТЫЛДЫ";
+    gameStatus.style.color = "#ff526f";
+});
+
+// ТАЙМЕР
+socket.on("timerUpdate", seconds => {
+    timerElement.textContent = formatTime(seconds);
+});
+
+// ЖЕҢІМПАЗ
+socket.on("gameWinner", data => {
+    winnerElement.textContent =
+        "🏆 ЖЕҢІМПАЗ: " + data.name;
+});
+
+// ҚАЙТА БАСТАУ
+socket.on("gameReset", () => {
+    hideCountdown();
+
+    timerElement.textContent = "00:00";
+    winnerElement.textContent = "";
+
+    gameStatus.textContent = "ТОҚТАТЫЛДЫ";
+    gameStatus.style.color = "#ff526f";
+});
+
+// ҚАТЕ ХАБАРЛАМАСЫ
 socket.on("startError", message => {
     alert(message);
 });
+
+// БАСҚАРУ ТҮЙМЕЛЕРІ
+document.getElementById("startGameBtn").onclick = () => {
     socket.emit("startGame");
 };
 
@@ -407,127 +606,15 @@ document.getElementById("stopGameBtn").onclick = () => {
 document.getElementById("replayGameBtn").onclick = () => {
     socket.emit("replayGame");
 };
-    socket.on("timerUpdate", seconds => {
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = seconds % 60;
 
-    document.getElementById("timer").textContent =
-        "⏱️ " +
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(remainingSeconds).padStart(2, "0");
-});
-    socket.on("gameWinner", data => {
-    document.getElementById("winner").textContent =
-        "🏆 ЖЕҢІМПАЗ: " + data.name;
+// СЕРВЕРГЕ ҚОСЫЛУ
+socket.on("connect", () => {
+    console.log("AIQAI SHU серверіне қосылды!");
 });
 
-socket.on("gameReset", () => {
-    document.getElementById("winner").textContent = "";
-    document.getElementById("timer").textContent = "⏱️ 00:00";
-});
-    
-    async function startMicrophone() {
-    try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-            audio: true
-        });
-
-        const audioContext = new AudioContext();
-        const source = audioContext.createMediaStreamSource(stream);
-        const analyser = audioContext.createAnalyser();
-
-        analyser.fftSize = 256;
-        source.connect(analyser);
-
-        const data = new Uint8Array(analyser.frequencyBinCount);
-
-        setInterval(() => {
-            analyser.getByteFrequencyData(data);
-
-            const average = data.reduce((a, b) => a + b, 0) / data.length;
-
-            socket.emit("voiceLevel", average / 255);
-        }, 100);
-
-    } catch (error) {
-        alert("Микрофонға рұқсат беріңіз!");
-    }
-}
-socket.on("playersUpdate", players => {
-    const container = document.getElementById("players");
-    const count = document.getElementById("count");
-
-    if (!container || !count) return;
-
-    count.textContent = players.length;
-    container.innerHTML = "";
-
-    players.sort((a, b) => b.progress - a.progress)
-        .forEach((player, index) => {
-
-        const card = document.createElement("div");
-        card.className = "player";
-
-        card.innerHTML = `
-            <div class="name">
-                🏆 ${index + 1}-ОРЫН<br>
-                👤 ${player.name}
-            </div>
-
-            <div style="
-                position:relative;
-                height:65px;
-                background:#263653;
-                border:2px solid #536887;
-                border-radius:12px;
-                margin:12px 0;
-                overflow:hidden;
-            ">
-                <div style="
-                    position:absolute;
-                    left:0;
-                    top:0;
-                    height:100%;
-                    width:${player.progress || 0}%;
-                    background:linear-gradient(90deg,#0066ff,#00eaff);
-                    opacity:0.35;
-                "></div>
-
-                <div style="
-                    position:absolute;
-                    left:${Math.min(player.progress || 0, 95)}%;
-                    top:50%;
-                    transform:translate(-50%,-50%);
-                    font-size:35px;
-                ">🏎️</div>
-
-                <div style="
-                    position:absolute;
-                    right:0;
-                    top:0;
-                    height:100%;
-                    width:12px;
-                    background:repeating-conic-gradient(
-                        white 0% 25%,
-                        black 0% 50%
-                    ) 0 0 / 12px 12px;
-                "></div>
-            </div>
-
-            <div>
-                🏁 ЖОЛ: ${Math.round(player.progress || 0)}%
-            </div>
-
-            <div style="margin-top:12px;">
-                🎤 МИКРОФОН:
-                ${(player.voiceLevel || 0) > 20 ? '🟢 LIVE' : '🔴 OFF'}
-                — ${player.voiceLevel || 0}%
-            </div>
-        `;
-
-        container.appendChild(card);
-    });
+socket.on("disconnect", () => {
+    gameStatus.textContent = "БАЙЛАНЫС ЖОҚ";
+    gameStatus.style.color = "#ff526f";
 });
 </script>
 
