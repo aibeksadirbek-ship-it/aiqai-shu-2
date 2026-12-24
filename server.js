@@ -266,9 +266,18 @@ io.on("connection", (socket) => {
     socket.emit("playersUpdate", Array.from(players.values()));
 
     // ҚАТЫСУШЫ ҚОСУ
-    socket.on("joinGame", (name) => {
+   socket.on("joinGame", (name, vehicle) => {
         const cleanName = String(name || "").trim().slice(0, 20);
+const allowedVehicles = [
+    "🏎️", "🚗", "🚕", "🚙",
+    "🚓", "🚒", "🚑", "🚜",
+    "🏍️", "🚘", "🚐", "🚛",
+    "🚀", "🛸", "✈️", "🚁"
+];
 
+const cleanVehicle = allowedVehicles.includes(vehicle)
+    ? vehicle
+    : "🏎️";
         if (!cleanName) {
             socket.emit("joinError", "Есіміңізді жазыңыз!");
             return;
