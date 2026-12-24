@@ -13,18 +13,23 @@ app.use(express.static(path.join(__dirname, "public")));
 const players = new Map();
 
 let gameActive = false;
-let gameStartTime = null;
+let gameStartTime = 0;
 let gameTimer = null;
 let countdownTimer = null;
 let winner = null;
 
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"));
-});
+const MAX_PLAYERS = 150;
 
-// ҚАТЫСУШЫЛАРДЫ ЭКРАНҒА ЖІБЕРУ
+const allowedVehicles = [
+    "🏎️", "🚗", "🚕", "🚙",
+    "🚓", "🚒", "🚑", "🚜",
+    "🏍️", "🚘", "🚐", "🚛",
+    "🚀", "🛸", "✈️", "🚁"
+];
+
+// ҚАТЫСУШЫЛАР ТІЗІМІН ЖІБЕРУ
 function sendPlayers() {
-    io.emit("playersUpdate", Array.from(players.values()));
+    io.emit("playersUpdate", [...players.values()]);
 }
 
 // ТАЙМЕРДІ ТОҚТАТУ
@@ -35,15 +40,63 @@ function stopTimer() {
     }
 }
 
-// КЕРІ САНАУДЫ ТОҚТАТУ
+// КЕРІ САНАҚТЫ ТОҚТАТУ
 function stopCountdown() {
     if (countdownTimer) {
-        clearInterval(countdownTimer);
+        clearTimeout(countdownTimer);
         countdownTimer = null;
     }
 
     io.emit("countdownCancelled");
 }
+
+// ОЙЫН ТАЙМЕРІ
+function startTimer() {
+    stopTimer();
+
+    gameTimer = setInterval(() => {
+        if (!gameActive) return;
+
+        const elapsed = Math.floor(
+            (Date.now() - gameStartTime) / 1000
+        );
+
+        io.emit("timerUpdate", elapsed);
+    }, 1000);
+}
+
+// БАРЛЫҒЫ МӘРЕГЕ ЖЕТКЕНІН ТЕКСЕРУ
+function checkAllFinished() {
+    if (!gameActive || players.size === 0) return;
+
+    const allFinished = [...players.values()].every(
+        player => player.progress >= 100
+    );
+
+    if (!allFinished) return;
+
+    gameActive = false;
+
+    stopTimer();
+
+    if (winner) {
+        io.emit("gameWinner", {
+            name: winner.name,
+            id: winner.id,
+            vehicle: winner.vehicle
+        });
+    }
+
+    io.emit("gameStopped");
+    sendPlayers();
+}
+
+// НЕГІЗГІ БЕТ
+app.get("/", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "public", "index.html")
+    );
+});
 
 // ҚАТЫСУШЫЛАР БЕТІ
 app.get("/join", (req, res) => {
@@ -54,220 +107,302 @@ app.get("/join", (req, res) => {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AIQAI SHU 2.0</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
-    padding: 25px;
-    background: #080b18;
+    padding: 20px;
+    min-height: 100vh;
+    background: #080d20;
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
-h2 { color: #00eaff; }
-
-input, button {
-    display: block;
-    width: 100%;
-    max-width: 350px;
-    margin: 15px auto;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    font-size: 18px;
-}
-
-button {
-    background: #00aaff;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: 0.4;
-}
-
-#micStatus {
-    margin-top: 25px;
+h1 {
     color: #00eaff;
+    font-size: 34px;
+    text-shadow: 0 0 15px #00eaff;
 }
-#vehicleList {
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.panel {
+    max-width: 500px;
+    margin: auto;
+    padding: 22px;
+    background: #111a35;
+    border: 1px solid #174d83;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #003c75;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0 20px;
+    border: 1px solid #00d9ff;
+    border-radius: 10px;
+    background: #080d20;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+}
+
+.vehicles {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    max-width: 350px;
-    margin: 15px auto;
+    margin: 15px 0 25px;
 }
 
-#vehicleList button {
-    width: 100%;
-    margin: 0;
-    padding: 12px 5px;
+.vehicle {
+    padding: 12px 4px;
     font-size: 30px;
-    background: #172b4d;
-    border: 2px solid transparent;
+    border: 2px solid #26395f;
     border-radius: 12px;
-    transition: 0.2s;
+    background: #101b38;
+    cursor: pointer;
 }
 
-#vehicleList button:active {
-    transform: scale(0.92);
+.vehicle.selected {
+    border-color: #00eaff;
+    background: #123b5b;
+    box-shadow: 0 0 15px #00eaff;
+}
+
+button {
+    cursor: pointer;
+}
+
+#joinButton {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #007bff, #00eaff);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#micButton {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: 1px solid #00eaff;
+    border-radius: 12px;
+    background: #101b38;
+    color: white;
+    font-size: 17px;
+}
+
+#status {
+    margin-top: 18px;
+    color: #00eaff;
+    font-weight: bold;
+}
+
+#micLevel {
+    height: 12px;
+    margin-top: 15px;
+    background: #26395f;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#micBar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00eaff, #00ff75);
+    transition: width 0.1s;
 }
 </style>
 </head>
+
 <body>
 
-<h2>🏁 AIQAI SHU 2.0</h2>
-<h3>ЖАРЫСҚА ҚОСЫЛУ</h3>
+<h1>🏁 AIQAI SHU 2.0</h1>
+<div class="subtitle">Асаба Мұқағали - DJ Айбек</div>
 
-<input id="playerName" maxlength="20"
-placeholder="Есіміңізді жазыңыз">
-<h3>🚘 КӨЛІГІҢДІ ТАҢДА</h3>
+<div class="panel">
 
-<div id="vehicleList">
-    <button type="button" onclick="selectVehicle('🏎️', this)">🏎️</button>
-    <button type="button" onclick="selectVehicle('🚗', this)">🚗</button>
-    <button type="button" onclick="selectVehicle('🚕', this)">🚕</button>
-    <button type="button" onclick="selectVehicle('🚙', this)">🚙</button>
-    <button type="button" onclick="selectVehicle('🚓', this)">🚓</button>
-    <button type="button" onclick="selectVehicle('🚒', this)">🚒</button>
-    <button type="button" onclick="selectVehicle('🚑', this)">🚑</button>
-    <button type="button" onclick="selectVehicle('🚜', this)">🚜</button>
-    <button type="button" onclick="selectVehicle('🏍️', this)">🏍️</button>
-    <button type="button" onclick="selectVehicle('🚘', this)">🚘</button>
-    <button type="button" onclick="selectVehicle('🚐', this)">🚐</button>
-    <button type="button" onclick="selectVehicle('🚛', this)">🚛</button>
-    <button type="button" onclick="selectVehicle('🚀', this)">🚀</button>
-    <button type="button" onclick="selectVehicle('🛸', this)">🛸</button>
-    <button type="button" onclick="selectVehicle('✈️', this)">✈️</button>
-    <button type="button" onclick="selectVehicle('🚁', this)">🚁</button>
+    <h2>ЖАРЫСҚА ҚОСЫЛ!</h2>
+
+    <input
+        id="playerName"
+        maxlength="20"
+        placeholder="Есіміңді жаз..."
+    >
+
+    <h3>КӨЛІГІҢДІ ТАҢДА</h3>
+
+    <div class="vehicles" id="vehicles"></div>
+
+    <button id="joinButton" onclick="joinGame()">
+        ЖАРЫСҚА ҚОСЫЛУ
+    </button>
+
+    <button id="micButton" onclick="enableMicrophone()" disabled>
+        🎤 МИКРОФОНДЫ ҚОСУ
+    </button>
+
+    <div id="status">Алдымен жарысқа қосыл</div>
+
+    <div id="micLevel">
+        <div id="micBar"></div>
+    </div>
+
 </div>
-<button id="joinBtn" onclick="joinGame()">ҚОСЫЛУ</button>
-
-<button id="micBtn" onclick="startMicrophone()" disabled>
-🎤 МИКРОФОНДЫ ҚОСУ
-</button>
-
-<p id="micStatus">Алдымен ойынға қосылыңыз</p>
 
 <script src="/socket.io/socket.io.js"></script>
+
 <script>
 const socket = io();
 
-let joined = false;
+const vehicleList = [
+    "🏎️", "🚗", "🚕", "🚙",
+    "🚓", "🚒", "🚑", "🚜",
+    "🏍️", "🚘", "🚐", "🚛",
+    "🚀", "🛸", "✈️", "🚁"
+];
+
 let selectedVehicle = "🏎️";
-
-function selectVehicle(vehicle, button) {
-    selectedVehicle = vehicle;
-
-    document.querySelectorAll("#vehicleList button").forEach(btn => {
-        btn.style.border = "2px solid transparent";
-        btn.style.background = "#1b2945";
-    });
-
-    button.style.border = "2px solid #00e5ff";
-    button.style.background = "#07506b";
-}
+let joined = false;
 let audioContext = null;
-let microphoneStream = null;
-let micInterval = null;
+let analyser = null;
+let microphone = null;
+let animationFrame = null;
 
+const vehiclesElement = document.getElementById("vehicles");
+const statusElement = document.getElementById("status");
+const micBar = document.getElementById("micBar");
+
+vehicleList.forEach((vehicle, index) => {
+    const button = document.createElement("button");
+
+    button.className = "vehicle" + (
+        index === 0 ? " selected" : ""
+    );
+
+    button.textContent = vehicle;
+
+    button.onclick = () => {
+        selectedVehicle = vehicle;
+
+        document.querySelectorAll(".vehicle").forEach(
+            item => item.classList.remove("selected")
+        );
+
+        button.classList.add("selected");
+    };
+
+    vehiclesElement.appendChild(button);
+});
+
+// ЖАРЫСҚА ҚОСЫЛУ
 function joinGame() {
-    const name = document.getElementById("playerName").value.trim();
+    const name = document
+        .getElementById("playerName")
+        .value.trim();
 
     if (!name) {
-        alert("Есіміңізді жазыңыз!");
+        statusElement.textContent = "Есіміңді жаз!";
         return;
     }
 
-    if (joined) return;
-
-    socket.emit("joinGame", name, selectedVehicle);
+    socket.emit("joinGame", {
+        name: name,
+        vehicle: selectedVehicle
+    });
 }
 
-socket.on("joined", () => {
-    joined = true;
-
-    document.getElementById("joinBtn").disabled = true;
-    document.getElementById("micBtn").disabled = false;
-
-    document.getElementById("micStatus").textContent =
-        "🟢 ОЙЫНҒА ҚОСЫЛДЫҢЫЗ! МИКРОФОНДЫ ҚОСЫҢЫЗ.";
-});
-
-socket.on("joinError", message => {
-    alert(message);
-});
-
-async function startMicrophone() {
-    if (!joined || micInterval) return;
-
+// МИКРОФОНДЫ ҚОСУ
+async function enableMicrophone() {
     try {
-        microphoneStream =
-            await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
 
-        audioContext = new AudioContext();
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
 
-        await audioContext.resume();
-
-        const source =
-            audioContext.createMediaStreamSource(microphoneStream);
-
-        const analyser = audioContext.createAnalyser();
-
+        analyser = audioContext.createAnalyser();
         analyser.fftSize = 256;
-        source.connect(analyser);
 
-        const data = new Uint8Array(analyser.frequencyBinCount);
+        microphone = audioContext.createMediaStreamSource(stream);
+        microphone.connect(analyser);
 
-        micInterval = setInterval(() => {
-            analyser.getByteFrequencyData(data);
+        statusElement.textContent = "🎤 МИКРОФОН ДАЙЫН!";
 
-            const average =
-                data.reduce((a, b) => a + b, 0) / data.length;
-
-            socket.emit("voiceLevel", average / 255);
-        }, 100);
-
-        document.getElementById("micStatus").textContent =
-            "🟢 МИКРОФОН ЖҰМЫС ІСТЕП ТҰР";
-
-        document.getElementById("micBtn").disabled = true;
+        readMicrophone();
 
     } catch (error) {
-        alert("Микрофонға рұқсат беріңіз!");
+        statusElement.textContent =
+            "Микрофонға рұқсат берілмеді!";
     }
 }
 
-function stopMicrophone() {
-    if (micInterval) {
-        clearInterval(micInterval);
-        micInterval = null;
+// ДЫБЫСТЫ ӨЛШЕУ
+function readMicrophone() {
+    if (!analyser) return;
+
+    const data = new Uint8Array(
+        analyser.frequencyBinCount
+    );
+
+    analyser.getByteFrequencyData(data);
+
+    let total = 0;
+
+    for (let i = 0; i < data.length; i++) {
+        total += data[i];
     }
 
-    if (microphoneStream) {
-        microphoneStream.getTracks().forEach(track => track.stop());
-        microphoneStream = null;
-    }
+    const average = total / data.length;
+    const strength = Math.min(1, average / 100);
 
-    if (audioContext) {
-        audioContext.close();
-        audioContext = null;
-    }
+    micBar.style.width = (strength * 100) + "%";
+
+    socket.emit("voiceLevel", strength);
+
+    animationFrame = requestAnimationFrame(readMicrophone);
 }
 
-socket.on("disconnect", () => {
-    joined = false;
-    stopMicrophone();
+// СЕРВЕРДЕН ҚОСЫЛУ ЖАУАБЫ
+socket.on("joinSuccess", () => {
+    joined = true;
 
-    document.getElementById("joinBtn").disabled = false;
-    document.getElementById("micBtn").disabled = true;
+    statusElement.textContent =
+        "✅ ЖАРЫСҚА ҚОСЫЛДЫҢ!";
 
-    document.getElementById("micStatus").textContent =
-        "🔴 СЕРВЕРМЕН БАЙЛАНЫС ҮЗІЛДІ";
+    document.getElementById("joinButton").disabled = true;
+    document.getElementById("micButton").disabled = false;
+});
+
+socket.on("joinError", (message) => {
+    statusElement.textContent = message;
+});
+
+socket.on("gameStarted", () => {
+    statusElement.textContent = "🏁 ЖАРЫС БАСТАЛДЫ!";
+});
+
+socket.on("gameStopped", () => {
+    statusElement.textContent = "ЖАРЫС АЯҚТАЛДЫ";
+});
+
+socket.on("gameReset", () => {
+    statusElement.textContent = "ҚАЙТА БАСТАЛДЫ";
 });
 </script>
 
@@ -276,58 +411,58 @@ socket.on("disconnect", () => {
     `);
 });
 
-// ЕСКІ RACE БЕТІНІҢ БАҒЫТЫ
+// ҚОСЫМША RACE БЕТІ
 app.get("/race", (req, res) => {
     res.redirect("/");
 });
 
-// SOCKET CONNECTION
+// SOCKET.IO
 io.on("connection", (socket) => {
 
-    // ЖАҢА ҚОСЫЛҒАН ЭКРАНҒА ҚАТЫСУШЫЛАРДЫ ЖІБЕРУ
-    socket.emit("playersUpdate", Array.from(players.values()));
+    sendPlayers();
 
-    // ҚАТЫСУШЫ ҚОСУ
-   socket.on("joinGame", (name, vehicle) => {
-        const cleanName = String(name || "").trim().slice(0, 20);
-const allowedVehicles = [
-    "🏎️", "🚗", "🚕", "🚙",
-    "🚓", "🚒", "🚑", "🚜",
-    "🏍️", "🚘", "🚐", "🚛",
-    "🚀", "🛸", "✈️", "🚁"
-];
-
-const cleanVehicle = allowedVehicles.includes(vehicle)
-    ? vehicle
-    : "🏎️";
-        if (!cleanName) {
-            socket.emit("joinError", "Есіміңізді жазыңыз!");
+    // ҚАТЫСУШЫНЫ ҚОСУ
+    socket.on("joinGame", (data = {}) => {
+        if (gameActive || countdownTimer || winner) {
+            socket.emit(
+                "joinError",
+                "Жарыс басталған немесе аяқталған!"
+            );
             return;
         }
 
-        if (players.size >= 150) {
-            socket.emit("joinError", "Ойыншылар саны толды!");
+        if (players.size >= MAX_PLAYERS) {
+            socket.emit(
+                "joinError",
+                "Қатысушылар саны 150-ге жетті!"
+            );
             return;
         }
 
-        if (gameActive || winner || countdownTimer) {
-            socket.emit("joinError", "Қазір жарыс жүріп жатыр!");
+        const name = String(data.name || "")
+            .trim()
+            .slice(0, 20);
+
+        const vehicle = allowedVehicles.includes(data.vehicle)
+            ? data.vehicle
+            : "🏎️";
+
+        if (!name) {
+            socket.emit("joinError", "Есіміңді жаз!");
             return;
         }
 
-        if (players.has(socket.id)) return;
-
-       const player = {
-    id: socket.id,
-    name: cleanName,
-    vehicle: cleanVehicle,
-    progress: 0,
-    voiceLevel: 0
-};
+        const player = {
+            id: socket.id,
+            name: name,
+            vehicle: vehicle,
+            progress: 0,
+            voiceLevel: 0
+        };
 
         players.set(socket.id, player);
 
-        socket.emit("joined");
+        socket.emit("joinSuccess");
 
         sendPlayers();
     });
@@ -345,105 +480,66 @@ const cleanVehicle = allowedVehicles.includes(vehicle)
 
         player.voiceLevel = Math.round(strength * 100);
 
-       if (gameActive && strength > 0.12) {
-    player.progress = Math.min(
-    100,
-player.progress = Math.min(
-    100,
-    player.progress + strength * 0.3
-);
+        // КӨЛІКТІҢ БАЯУ ҚОЗҒАЛУЫ
+        if (gameActive && strength > 0.12) {
+            player.progress = Math.min(
+                100,
+                player.progress + strength * 0.3
+            );
         }
 
-       // БАРЛЫҚ ҚАТЫСУШЫ МӘРЕГЕ ЖЕТУІ КЕРЕК
-if (gameActive && player.progress >= 100) {
-    player.progress = 100;
+        // БІРІНШІ ЖЕҢІМПАЗДЫ САҚТАУ
+        if (gameActive && player.progress >= 100) {
+            player.progress = 100;
 
-    // Бірінші жеткен қатысушыны есте сақтау
-    if (!winner) {
-        winner = player;
-    }
-
-    // Барлық қатысушы мәреге жетті ме?
-    const allFinished = [...players.values()].every(
-        p => p.progress >= 100
-    );
-
-    // Барлығы жеткенде ғана ойынды аяқтау
-    if (allFinished) {
-        gameActive = false;
-
-        stopTimer();
-
-        io.emit("gameWinner", {
-            name: winner.name,
-            id: winner.id,
-            vehicle: winner.vehicle
-        });
-
-        io.emit("gameStopped");
-    }
-}
+            if (!winner) {
+                winner = {
+                    id: player.id,
+                    name: player.name,
+                    vehicle: player.vehicle
+                };
+            }
+        }
 
         sendPlayers();
+
+        // БАРЛЫҒЫ МӘРЕГЕ ЖЕТТІ МЕ?
+        checkAllFinished();
     });
 
     // ЖАРЫСТЫ БАСТАУ
     socket.on("startGame", () => {
+        if (gameActive || countdownTimer || winner) return;
+
         if (players.size === 0) {
-            socket.emit(
-                "startError",
-                "Алдымен кемінде бір қатысушы қосылуы керек!"
-            );
+            socket.emit("noPlayers");
             return;
         }
 
-        if (gameActive || winner || countdownTimer) {
-            socket.emit(
-                "startError",
-                "Ойын басталған немесе кері санау жүріп жатыр!"
-            );
-            return;
-        }
+        stopTimer();
+
+        winner = null;
 
         players.forEach(player => {
             player.progress = 0;
+            player.voiceLevel = 0;
         });
 
         sendPlayers();
 
-        let count = 3;
+        // ҮЛКЕН КЕРІ САНАҚ
+        io.emit("countdownStart");
 
-        io.emit("countdownUpdate", count);
+        countdownTimer = setTimeout(() => {
+            countdownTimer = null;
 
-        countdownTimer = setInterval(() => {
-            count--;
+            gameActive = true;
+            gameStartTime = Date.now();
 
-            if (count > 0) {
-                io.emit("countdownUpdate", count);
-            } else {
-                clearInterval(countdownTimer);
-                countdownTimer = null;
+            io.emit("gameStarted");
 
-                io.emit("countdownUpdate", "GO!");
-
-                gameActive = true;
-                gameStartTime = Date.now();
-
-                io.emit("gameStarted");
-
-                stopTimer();
-
-                gameTimer = setInterval(() => {
-                    if (!gameActive) return;
-
-                    const elapsed = Math.floor(
-                        (Date.now() - gameStartTime) / 1000
-                    );
-
-                    io.emit("timerUpdate", elapsed);
-                }, 1000);
-            }
-        }, 1000);
+            startTimer();
+        }, 3500);
     });
 
     // ЖАРЫСТЫ ТОҚТАТУ
@@ -464,7 +560,7 @@ if (gameActive && player.progress >= 100) {
         stopTimer();
 
         winner = null;
-        gameStartTime = null;
+        gameStartTime = 0;
 
         players.forEach(player => {
             player.progress = 0;
@@ -478,23 +574,20 @@ if (gameActive && player.progress >= 100) {
         io.emit("gameReset");
     });
 
-    // ҚАТЫСУШЫ ШЫҚҚАНДА
+    // ҚАТЫСУШЫ ШЫҒЫП КЕТТІ
     socket.on("disconnect", () => {
-        if (players.has(socket.id)) {
-            players.delete(socket.id);
+        players.delete(socket.id);
 
-            if (winner && winner.id === socket.id) {
-                winner = null;
-            }
+        sendPlayers();
 
-            sendPlayers();
-        }
+        checkAllFinished();
     });
-
 });
 
+// СЕРВЕРДІ ІСКЕ ҚОСУ
 const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
-    console.log("AIQAI SHU 2.0 іске қосылды: " + PORT);
+    console.log("AIQAI SHU 2.0 іске қосылды!");
+    console.log("PORT:", PORT);
 });
